@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="description" content="GuardianOps parāda, kur uzņēmums zaudē naudu: pieteikumi bez atbildes, pavadzīmes mapē, atlikumi, kas beidzas. Uzkopšana, restorāni, viesnīcas. Pilots Rīgā, 30 dienas." />
+<meta name="description" content="GuardianOps parāda, kur uzņēmums zaudē naudu: pieteikumi bez atbildes, pavadzīmes mapē, atlikumi, kas beidzas. Uzkopšana, restorāni, viesnīcas. Tarifi no €49 mēnesī, pilots Rīgā 30 dienas bez maksas." />
 <link rel="icon" href="data:," />
 <title>GuardianOps: kur pazūd nauda — uzkopšana, restorāni, viesnīcas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -626,15 +626,45 @@
   @media (min-width:820px){.pricing{padding:38px 40px}}
   .pricing h3{font-size:clamp(22px,3.6vw,29px);font-weight:800}
   .pricing>p{color:var(--hero-muted);margin-top:10px;max-width:44em;font-size:16px}
-  .pricing-grid{display:grid;gap:14px;margin-top:24px}
-  @media (min-width:760px){.pricing-grid{grid-template-columns:1fr 1fr}}
+  .pricing-grid{display:grid;gap:14px;margin-top:26px;align-items:stretch}
+  @media (min-width:900px){.pricing-grid{grid-template-columns:repeat(3,1fr)}}
   .price-card{
     background:rgba(255,255,255,.06);border:1px solid var(--hero-line);
-    border-radius:14px;padding:22px;
+    border-radius:14px;padding:24px;display:flex;flex-direction:column;position:relative;
   }
   .price-card .pc-k{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#e3b45c}
-  .price-card .pc-v{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:7px;line-height:1.15}
+  .price-card .pc-v{font-size:38px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
+  .price-card .pc-per{font-size:15px;font-weight:700;color:var(--hero-muted);letter-spacing:0}
   .price-card p{color:var(--hero-muted);font-size:15px;margin-top:9px}
+  .pc-list{list-style:none;margin:18px 0 22px;padding:16px 0 0;border-top:1px solid var(--hero-line);display:grid;gap:10px;flex:1;align-content:start}
+  .pc-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
+  .pc-list li::before{content:"✓";flex:none;color:#e3b45c;font-weight:800}
+  .pc-cta{
+    display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+    padding:12px 20px;border-radius:10px;font-weight:800;font-size:15.5px;text-decoration:none;
+    background:transparent;color:var(--hero-ink);border:1px solid var(--hero-line);
+    transition:background .15s ease;
+  }
+  .pc-cta:hover{background:rgba(255,255,255,.08)}
+  .price-card--featured{
+    background:rgba(217,164,65,.12);border:2px solid #d9a441;
+    box-shadow:0 18px 44px rgba(0,0,0,.35);
+  }
+  @media (min-width:900px){.price-card--featured{transform:translateY(-10px)}}
+  .price-card--featured .pc-cta{background:#d9a441;color:#1d1607;border-color:#d9a441}
+  .price-card--featured .pc-cta:hover{background:#c79334}
+  .pc-badge{
+    position:absolute;top:-14px;right:18px;background:#d9a441;color:#1d1607;
+    font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
+    padding:5px 13px;border-radius:999px;
+  }
+  .pricing-note{
+    margin-top:22px;display:flex;flex-wrap:wrap;gap:8px 26px;
+    font-size:15.5px;color:var(--hero-muted);
+  }
+  .pricing-note strong{color:var(--hero-ink)}
+  .pricing-note span{display:inline-flex;align-items:center;gap:8px}
+  .pricing-note svg{flex:none;color:#e3b45c}
 
   /* ---------- demo request form ---------- */
   .demo-form-card{
@@ -1220,10 +1250,50 @@
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, kurš atbild uz jautājumiem</span></span>
     </div>
     <div class="pricing reveal">
-      <h3>Cik tas maksā?</h3><p>Teiksim godīgi: gatava tarifa «visiem» mums pagaidām nav, un izdomāt cenu mājaslapā netaisāmies. Vispirms parādīsim demo, paskatīsimies jūsu uzņēmuma lielumu un to, ko tieši pieslēdzam — un nosauksim konkrētu summu pirms starta, nevis pēc.</p>
+      <h3>Cik tas maksā?</h3><p>Trīs tarifi, bez pārsteigumiem. Sākam ar bezmaksas pilotu uz 30 dienām: paskatāties savus skaitļus un tikai tad izlemjat, kurš tarifs ir jūsējais.</p>
       <div class="pricing-grid">
-        <div class="price-card"><div class="pc-k">Pilots</div><div class="pc-v">30 dienas</div><p>Viens uzņēmums, jūsu klienti, darbinieki un grafiks. Iestatām mēs. Mēnesi skatāties savus skaitļus un izlemjat paši.</p></div>
-        <div class="price-card"><div class="pc-k">Cena</div><div class="pc-v">Pēc demo</div><p>Atkarīga no darbinieku skaita un pieslēgtajiem moduļiem. Summu nosauksim uzreiz pēc demo, pārsteigumu pēc tam nebūs.</p></div>
+        <div class="price-card">
+          <div class="pc-k">Basic</div>
+          <div class="pc-v num">€49 <span class="pc-per">/ mēnesī</span></div>
+          <p>Nelielai komandai, kurai vajag kārtību pieteikumos un grafikā.</p>
+          <ul class="pc-list">
+            <li>Pieteikumi no e-pasta un WhatsApp</li>
+            <li>Grafiks un kurš ir brīvs</li>
+            <li>Līdz 10 darbiniekiem</li>
+          </ul>
+          <a class="pc-cta" href="#contact-lv">Rakstiet mums</a>
+        </div>
+        <div class="price-card price-card--featured">
+          <span class="pc-badge">Iesakām</span>
+          <div class="pc-k">Pro</div>
+          <div class="pc-v num">€99 <span class="pc-per">/ mēnesī</span></div>
+          <p>Ja gribat redzēt arī noliktavu, iztrūkumus un naudu.</p>
+          <ul class="pc-list">
+            <li>Viss no Basic</li>
+            <li>Pavadzīmes no foto un caur botu</li>
+            <li>Noliktava un atlikumi</li>
+            <li>Aklā inventarizācija</li>
+            <li>Īpašnieka nauda vienā ekrānā</li>
+            <li>Guardian, kurš atbild uz jautājumiem</li>
+          </ul>
+          <a class="pc-cta" href="#contact-lv">Rakstiet mums</a>
+        </div>
+        <div class="price-card">
+          <div class="pc-k">Business</div>
+          <div class="pc-v num">€199 <span class="pc-per">/ mēnesī</span></div>
+          <p>Ja objektu ir vairāki un komanda aug.</p>
+          <ul class="pc-list">
+            <li>Viss no Pro</li>
+            <li>Vairāki objekti</li>
+            <li>Bez darbinieku limita</li>
+            <li>Prioritārs atbalsts</li>
+          </ul>
+          <a class="pc-cta" href="#contact-lv">Rakstiet mums</a>
+        </div>
+      </div>
+      <div class="pricing-note">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Pilots 30 dienas — bez maksas.</strong></span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Iestatīšana <strong>€149</strong> vienreizēji, <strong>pirmajiem trim klientiem — bez maksas</strong>.</span></span>
       </div>
     </div>
   </div>
@@ -1250,7 +1320,7 @@
       </details>
       <details>
         <summary><span>Cik maksā pilots un kas būs pēc 30 dienām?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Cenu nosauksim pēc demo, kad redzēsim uzņēmuma lielumu un to, ko pieslēdzam, — pirms starta, nevis pēc. Pēc 30 dienām paši izlemsiet: turpināt ar abonementu vai šķirties. Nekādu automātisku norakstīšanu un līgumu uz gadu.</p>
+        <p>Pilots 30 dienas ir bez maksas, iestatīšana — €149 vienreizēji, pirmajiem trim klientiem bez maksas. Pēc tam tarifi ir €49, €99 vai €199 mēnesī, atkarībā no tā, kas jums vajadzīgs. Pēc 30 dienām paši izlemsiet: turpināt vai šķirties. Nekādu automātisku norakstīšanu un līgumu uz gadu.</p>
       </details>
     </div>
   </div>
@@ -1838,10 +1908,50 @@
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, который отвечает на вопросы</span></span>
     </div>
     <div class="pricing reveal">
-      <h3>Сколько это стоит?</h3><p>Скажем честно: готового тарифа «для всех» у нас пока нет, и выдумывать цену на сайте мы не будем. Сначала покажем демо, посмотрим размер вашей компании и что именно подключаем — и назовём конкретную сумму до старта, а не после.</p>
+      <h3>Сколько это стоит?</h3><p>Три тарифа, без сюрпризов. Начинаем с бесплатного пилота на 30 дней: посмотрите свои цифры, а потом решите, какой тариф ваш.</p>
       <div class="pricing-grid">
-        <div class="price-card"><div class="pc-k">Пилот</div><div class="pc-v">30 дней</div><p>Одна компания, ваши клиенты, сотрудники и график. Настраиваем мы. За месяц смотрите свои цифры и решаете сами.</p></div>
-        <div class="price-card"><div class="pc-k">Цена</div><div class="pc-v">После демо</div><p>Зависит от числа сотрудников и подключённых модулей. Сумму назовём сразу после демо, сюрпризов потом не будет.</p></div>
+        <div class="price-card">
+          <div class="pc-k">Basic</div>
+          <div class="pc-v num">€49 <span class="pc-per">/ месяц</span></div>
+          <p>Небольшой команде, которой нужен порядок в заявках и графике.</p>
+          <ul class="pc-list">
+            <li>Заявки из почты и WhatsApp</li>
+            <li>График и кто свободен</li>
+            <li>Сотрудники — до 10 человек</li>
+          </ul>
+          <a class="pc-cta" href="#contact-ru">Напишите нам</a>
+        </div>
+        <div class="price-card price-card--featured">
+          <span class="pc-badge">Рекомендуем</span>
+          <div class="pc-k">Pro</div>
+          <div class="pc-v num">€99 <span class="pc-per">/ месяц</span></div>
+          <p>Если хотите видеть ещё склад, недостачи и деньги.</p>
+          <ul class="pc-list">
+            <li>Всё из Basic</li>
+            <li>Накладные по фото и через бота</li>
+            <li>Склад и остатки</li>
+            <li>Слепая инвентаризация</li>
+            <li>Деньги владельца на одном экране</li>
+            <li>Guardian, который отвечает на вопросы</li>
+          </ul>
+          <a class="pc-cta" href="#contact-ru">Напишите нам</a>
+        </div>
+        <div class="price-card">
+          <div class="pc-k">Business</div>
+          <div class="pc-v num">€199 <span class="pc-per">/ месяц</span></div>
+          <p>Если объектов несколько и команда растёт.</p>
+          <ul class="pc-list">
+            <li>Всё из Pro</li>
+            <li>Несколько объектов</li>
+            <li>Без лимита сотрудников</li>
+            <li>Приоритетная поддержка</li>
+          </ul>
+          <a class="pc-cta" href="#contact-ru">Напишите нам</a>
+        </div>
+      </div>
+      <div class="pricing-note">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Пилот 30 дней — бесплатно.</strong></span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Настройка <strong>€149</strong> один раз, <strong>первым трём клиентам — бесплатно</strong>.</span></span>
       </div>
     </div>
   </div>
@@ -1868,7 +1978,7 @@
       </details>
       <details>
         <summary><span>Сколько стоит пилот и что будет после 30 дней?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>Цену назовём после демо, когда увидим размер компании и что подключаем, — до старта, а не после. Через 30 дней сами решите: продолжать по подписке или разойтись. Никаких автоматических списаний и договоров на год.</p>
+        <p>Пилот на 30 дней бесплатный, настройка — €149 один раз, первым трём клиентам бесплатно. Дальше тарифы €49, €99 или €199 в месяц — смотря что вам нужно. Через 30 дней сами решите: продолжать или разойтись. Никаких автоматических списаний и договоров на год.</p>
       </details>
     </div>
   </div>
@@ -2456,10 +2566,50 @@
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, who answers your questions</span></span>
     </div>
     <div class="pricing reveal">
-      <h3>What does it cost?</h3><p>Honestly: we don't have a one-size-fits-all price list yet, and we're not going to invent a price for the website. First we'll show you the demo, look at the size of your company and what we're connecting, and name a concrete figure before we start, not after.</p>
+      <h3>What does it cost?</h3><p>Three plans, no surprises. We start with a free 30-day pilot: you look at your own numbers, then decide which plan is yours.</p>
       <div class="pricing-grid">
-        <div class="price-card"><div class="pc-k">Pilot</div><div class="pc-v">30 days</div><p>One company, your customers, staff and schedule. We do the setting up. You watch your own numbers for a month and decide.</p></div>
-        <div class="price-card"><div class="pc-k">Price</div><div class="pc-v">After the demo</div><p>It depends on how many staff you have and which modules we connect. We'll name the figure right after the demo. No surprises later.</p></div>
+        <div class="price-card">
+          <div class="pc-k">Basic</div>
+          <div class="pc-v num">€49 <span class="pc-per">/ month</span></div>
+          <p>For a small team that needs order in enquiries and the schedule.</p>
+          <ul class="pc-list">
+            <li>Enquiries from email and WhatsApp</li>
+            <li>Schedule and who's free</li>
+            <li>Up to 10 staff</li>
+          </ul>
+          <a class="pc-cta" href="#contact-en">Write to us</a>
+        </div>
+        <div class="price-card price-card--featured">
+          <span class="pc-badge">Recommended</span>
+          <div class="pc-k">Pro</div>
+          <div class="pc-v num">€99 <span class="pc-per">/ month</span></div>
+          <p>If you want to see stock, shortages and money too.</p>
+          <ul class="pc-list">
+            <li>Everything in Basic</li>
+            <li>Invoices from a photo and via the bot</li>
+            <li>Stock and stock levels</li>
+            <li>Blind stocktake</li>
+            <li>The owner's money on one screen</li>
+            <li>Guardian, who answers your questions</li>
+          </ul>
+          <a class="pc-cta" href="#contact-en">Write to us</a>
+        </div>
+        <div class="price-card">
+          <div class="pc-k">Business</div>
+          <div class="pc-v num">€199 <span class="pc-per">/ month</span></div>
+          <p>If you have several locations and the team is growing.</p>
+          <ul class="pc-list">
+            <li>Everything in Pro</li>
+            <li>Several locations</li>
+            <li>No staff limit</li>
+            <li>Priority support</li>
+          </ul>
+          <a class="pc-cta" href="#contact-en">Write to us</a>
+        </div>
+      </div>
+      <div class="pricing-note">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span><strong>The 30-day pilot is free.</strong></span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Setup is <strong>€149</strong> once, <strong>free for our first three customers</strong>.</span></span>
       </div>
     </div>
   </div>
@@ -2486,7 +2636,7 @@
       </details>
       <details>
         <summary><span>What does the pilot cost, and what happens after 30 days?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
-        <p>We'll name the price after the demo, once we've seen the size of your company and what we're connecting, before we start, not after. After 30 days you decide: carry on by subscription or part ways. No automatic charges and no year-long contracts.</p>
+        <p>The 30-day pilot is free, setup is €149 once, free for our first three customers. After that the plans are €49, €99 or €199 a month, depending on what you need. After 30 days you decide: carry on or part ways. No automatic charges and no year-long contracts.</p>
       </details>
     </div>
   </div>
