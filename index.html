@@ -1,0 +1,1906 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="GuardianOps parāda, kur uzņēmums zaudē naudu: pieteikumi bez atbildes, pavadzīmes mapē, atlikumi, kas beidzas. Uzkopšana, restorāni, viesnīcas. Pilots Rīgā, 30 dienas." />
+<link rel="icon" href="data:," />
+<title>GuardianOps: kur pazūd nauda — uzkopšana, restorāni, viesnīcas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    color-scheme: light dark;
+    --bg:#f4f7f8;
+    --surface:#ffffff;
+    --surface-2:#eef3f4;
+    --ink:#0b1c26;
+    --muted:#546873;
+    --line:#dce5e8;
+    --accent:#0b7a66;
+    --accent-strong:#096653;
+    --accent-soft:#e2f2ee;
+    --danger:#c63a2e;
+    --danger-soft:#fbeae7;
+    --warn:#b96a00;
+    --warn-soft:#fdf0dc;
+    --hero-bg:#0a1e2b;
+    --hero-bg-2:#0e2a3a;
+    --hero-ink:#f2f8f9;
+    --hero-muted:#a9c2cc;
+    --hero-line:rgba(255,255,255,.14);
+    --shadow:0 18px 44px rgba(8,32,44,.13);
+    --shadow-sm:0 6px 20px rgba(8,32,44,.08);
+    --radius:18px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0a141b;
+      --surface:#101e28;
+      --surface-2:#162834;
+      --ink:#edf5f7;
+      --muted:#9db4be;
+      --line:#223843;
+      --accent:#2cb79b;
+      --accent-strong:#35c7a9;
+      --accent-soft:#12352e;
+      --danger:#ff8a7a;
+      --danger-soft:#3a1f1c;
+      --warn:#f2b25c;
+      --warn-soft:#382a15;
+      --hero-bg:#07131c;
+      --hero-bg-2:#0b2233;
+      --shadow:0 18px 44px rgba(0,0,0,.45);
+      --shadow-sm:0 6px 20px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition:none!important;animation:none!important}
+  }
+  body{
+    margin:0;
+    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  h1,h2,h3{line-height:1.14;letter-spacing:-.02em;margin:0}
+  p{margin:0}
+  .num{font-variant-numeric:tabular-nums}
+  a{color:inherit}
+  button{font:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+
+  /* ---------- header ---------- */
+  header{
+    position:sticky;top:0;z-index:50;
+    padding-top:env(safe-area-inset-top,0px);
+    background:color-mix(in srgb,var(--hero-bg) 88%,transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    color:var(--hero-ink);
+    border-bottom:1px solid var(--hero-line);
+  }
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding-top:6px;padding-bottom:6px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;min-width:0}
+  .brand-mark{
+    flex:none;width:30px;height:30px;border-radius:9px;background:var(--accent);
+    display:grid;place-items:center;color:#fff;
+  }
+  .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .lang{position:relative;display:flex;gap:2px;background:rgba(255,255,255,.09);border:1px solid var(--hero-line);border-radius:999px;padding:3px}
+  .lang-opt{position:relative;display:flex}
+  .lang input{position:absolute;inset:0;width:100%;height:100%;margin:0;cursor:pointer;appearance:none;-webkit-appearance:none;background:transparent;border:0;border-radius:999px}
+  .lang label{
+    display:grid;place-items:center;color:var(--hero-muted);
+    min-height:44px;min-width:50px;padding:8px 14px;border-radius:999px;
+    font-weight:700;font-size:13px;letter-spacing:.04em;cursor:pointer;
+    touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;
+  }
+  .lang input:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
+  body:has(#lang-lv:checked) .lang label[for="lang-lv"],
+  body:has(#lang-ru:checked) .lang label[for="lang-ru"],
+  body:has(#lang-en:checked) .lang label[for="lang-en"]{background:#fff;color:#0a1e2b}
+  /* Language blocks: switching is pure CSS (radio + :has), so it also works
+     where scripts do not run — e.g. an HTML file previewed from email.
+     JS, when present, mirrors the same state with inline styles. */
+  .lang-block[data-block="ru"],.lang-block[data-block="en"]{display:none}
+  body:has(#lang-ru:checked) .lang-block[data-block="ru"],
+  body:has(#lang-en:checked) .lang-block[data-block="en"]{display:block}
+  body:has(#lang-ru:checked) .lang-block[data-block="lv"],
+  body:has(#lang-en:checked) .lang-block[data-block="lv"]{display:none}
+  @media (max-width:520px){
+    .brand{font-size:13.5px;gap:8px}
+    .brand-mark{width:28px;height:28px}
+    .lang label{min-width:46px;padding:8px 11px}
+    .header-in{gap:10px}
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(720px 420px at 88% -10%,rgba(11,122,102,.38),transparent 62%),
+      linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 62%);
+    color:var(--hero-ink);
+    padding:44px 0 52px;
+  }
+  .hero-grid{display:grid;gap:36px;align-items:center}
+  @media (min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr;gap:52px}.hero{padding:68px 0 76px}}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--hero-line);border-radius:999px;
+    padding:7px 14px;font-size:13px;font-weight:700;color:var(--hero-ink);
+    background:rgba(255,255,255,.06);
+  }
+  .pill i{width:8px;height:8px;border-radius:50%;background:#35c7a9;flex:none}
+  .hero h1{font-size:clamp(32px,6.4vw,54px);font-weight:800;margin:20px 0 16px}
+  .hero h1 em{font-style:normal;color:#5fd6bd}
+  .hero-sub{font-size:clamp(16px,2.4vw,19px);color:var(--hero-muted);max-width:34em}
+  .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    min-height:52px;padding:13px 24px;border-radius:14px;
+    font-weight:800;font-size:16px;text-decoration:none;border:1px solid transparent;
+    transition:transform .15s ease,background .15s ease;
+  }
+  .btn:active{transform:scale(.98)}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent-strong)}
+  .btn-ghost{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
+  .btn-ghost:hover{background:rgba(255,255,255,.07)}
+  .hero-note{margin-top:16px;font-size:14px;color:var(--hero-muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+  .hero-note span{display:inline-flex;align-items:center;gap:6px}
+  .hero-note svg{flex:none;color:#5fd6bd}
+
+  /* hero summary card */
+  .hero-card{
+    background:var(--surface);color:var(--ink);
+    border-radius:22px;box-shadow:var(--shadow);
+    padding:22px;max-width:480px;width:100%;justify-self:center;
+  }
+  @media (min-width:900px){.hero-card{justify-self:end}}
+  .hc-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--muted);font-size:13px;font-weight:700}
+  .hc-profit{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:10px}
+  .hc-profit .big{font-size:44px;font-weight:800;letter-spacing:-.03em;line-height:1}
+  .badge{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:13px;padding:4px 10px;border-radius:999px}
+  .badge-down{background:var(--danger-soft);color:var(--danger)}
+  .badge-warn{background:var(--warn-soft);color:var(--warn)}
+  .badge-ok{background:var(--accent-soft);color:var(--accent-strong)}
+  @media (prefers-color-scheme: dark){.badge-ok{color:var(--accent)}}
+  .hc-label{color:var(--muted);font-size:14px;font-weight:600}
+  .bars{display:flex;align-items:flex-end;gap:8px;height:74px;margin:18px 0 6px}
+  .bars i{flex:1;border-radius:6px 6px 3px 3px;background:var(--surface-2);border:1px solid var(--line);border-bottom:0}
+  .bars i.hot{background:var(--accent);border-color:var(--accent)}
+  .bars i.low{background:var(--danger);border-color:var(--danger);opacity:.85}
+  .hc-rows{border-top:1px solid var(--line);margin-top:14px}
+  .hc-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .hc-row:last-child{border-bottom:0;padding-bottom:2px}
+  .hc-row .k{color:var(--muted);font-weight:600}
+  .hc-row .v{font-weight:800;text-align:right}
+  .hc-row .v small{display:block;font-weight:600;color:var(--muted);font-size:12.5px}
+  .demo-note{margin-top:14px;font-size:12.5px;color:var(--hero-muted);text-align:center}
+  @media (min-width:900px){.demo-note{text-align:right}}
+
+  /* ---------- sections ---------- */
+  section{padding:56px 0}
+  @media (min-width:900px){section{padding:80px 0}}
+  .sec-head{max-width:720px;margin-bottom:34px}
+  .sec-head h2{font-size:clamp(26px,4.6vw,38px);font-weight:800}
+  .sec-head p{margin-top:12px;color:var(--muted);font-size:17px}
+  /* Content is always visible: this page is opened from email, printed and
+     screenshotted in full, so nothing may wait for a scroll trigger. */
+  .reveal{opacity:1;transform:none}
+
+
+  /* niches */
+  .niches{display:grid;gap:16px}
+  @media (min-width:820px){.niches{grid-template-columns:repeat(3,1fr)}}
+  .niche{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+  }
+  .niche-ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--accent-soft);color:var(--accent-strong);margin-bottom:14px;
+  }
+  @media (prefers-color-scheme: dark){.niche-ico{color:var(--accent)}}
+  .niche h3{font-size:20px;font-weight:800}
+  .niche .scene{color:var(--muted);font-size:15px;margin-top:9px;flex:1}
+  .niche .for{
+    font-size:12.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--muted);margin-top:20px;padding-top:16px;border-top:1px solid var(--line);
+  }
+  .niche-list{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:9px}
+  .niche-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
+  .niche-list svg{flex:none;margin-top:2px;color:var(--accent)}
+  .invoice-row{background:var(--accent-soft);border-color:color-mix(in srgb,var(--accent) 32%,transparent)}
+
+  /* pains */
+  .pains{display:grid;gap:16px}
+  @media (min-width:820px){.pains{grid-template-columns:repeat(3,1fr)}}
+  .pain{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;gap:10px;
+  }
+  .pain-ico{
+    width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:var(--danger-soft);color:var(--danger);
+  }
+  .pain h3{font-size:19px;font-weight:800}
+  .pain p{color:var(--muted);font-size:15px;flex:1}
+  .pain .amount{font-size:30px;font-weight:800;letter-spacing:-.02em}
+  .pain .amount small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
+  .pain-total{
+    margin-top:16px;background:var(--hero-bg);color:var(--hero-ink);
+    border-radius:var(--radius);padding:22px 24px;
+    display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;
+  }
+  .pain-total .t1{font-size:17px;font-weight:700}
+  .pain-total .t1 strong{color:#5fd6bd}
+  .pain-total .t2{color:var(--hero-muted);font-size:15px;max-width:30em}
+
+  /* screens */
+  .screens{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .screen-row{display:grid;gap:26px;align-items:center;padding:34px 0;border-top:1px solid var(--line)}
+  .screen-row:first-of-type{border-top:0;padding-top:6px}
+  @media (min-width:900px){
+    .screen-row{grid-template-columns:1fr 1fr;gap:56px;padding:44px 0}
+    .screen-row.flip .screen-text{order:2}
+    .screen-row.flip .mock{order:1}
+  }
+  .role-tag{
+    display:inline-block;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;
+    color:var(--accent-strong);background:var(--accent-soft);
+    padding:5px 12px;border-radius:999px;margin-bottom:14px;
+  }
+  @media (prefers-color-scheme: dark){.role-tag{color:var(--accent)}}
+  .screen-text h3{font-size:clamp(22px,3.6vw,30px);font-weight:800}
+  .screen-text>p{color:var(--muted);margin-top:10px;font-size:16px}
+  .ticks{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:11px}
+  .ticks li{display:flex;gap:11px;align-items:flex-start;font-size:15.5px;font-weight:600}
+  .ticks svg{flex:none;margin-top:2px;color:var(--accent)}
+
+  /* mockups */
+  .mock{
+    background:var(--bg);border:1px solid var(--line);border-radius:20px;
+    box-shadow:var(--shadow);padding:20px;max-width:470px;width:100%;margin:0 auto;
+  }
+  .mock-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .mock-head .title{font-weight:800;font-size:15px}
+  .mock-head .sub{color:var(--muted);font-size:12.5px;font-weight:600}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .kpi .k{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .kpi .v{font-size:24px;font-weight:800;letter-spacing:-.02em;margin-top:3px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .loss-list{margin-top:16px;display:grid;gap:12px}
+  .loss-row{font-size:14px}
+  .loss-row .lr-top{display:flex;justify-content:space-between;gap:12px;font-weight:700}
+  .loss-row .lr-top span:first-child{color:var(--muted);font-weight:600}
+  .meter{height:7px;border-radius:99px;background:var(--surface-2);margin-top:6px;overflow:hidden}
+  .meter i{display:block;height:100%;border-radius:99px;background:var(--danger);opacity:.85}
+  .ai-card{
+    margin-top:16px;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 30%,transparent);
+    border-radius:14px;padding:14px 16px;font-size:14.5px;
+  }
+  .ai-card .ai-t{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--accent-strong);margin-bottom:5px;font-size:13.5px}
+  @media (prefers-color-scheme: dark){.ai-card .ai-t{color:var(--accent)}}
+
+  .list-rows{display:grid;gap:10px}
+  .row-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:14px;
+    padding:13px 15px;display:flex;justify-content:space-between;align-items:center;gap:12px;
+  }
+  .row-card .main{font-weight:700;font-size:15px}
+  .row-card .meta{color:var(--muted);font-size:13px;font-weight:600;margin-top:1px}
+  .mock-subhead{font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:18px 0 10px}
+  .time{font-weight:800;font-size:15px;min-width:46px}
+  .sched{display:flex;align-items:center;gap:14px}
+  .avatar{
+    flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    font-weight:800;font-size:13px;color:#fff;background:var(--accent);
+  }
+  .avatar.b{background:#2f6fb2}.avatar.c{background:#8a5aa8}
+
+  .phone{
+    max-width:340px;border-radius:34px;padding:14px;
+    background:var(--hero-bg);border:1px solid var(--hero-line);
+  }
+  .phone-screen{background:var(--bg);border-radius:24px;padding:18px 16px;overflow:hidden}
+  .phone .hello{font-size:13px;color:var(--muted);font-weight:700}
+  .phone .today{font-size:20px;font-weight:800;letter-spacing:-.02em;margin:2px 0 14px}
+  .job{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:15px;margin-bottom:12px}
+  .job .when{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .job .when .t{font-weight:800}
+  .job .what{font-weight:800;font-size:16px;margin-top:7px}
+  .job .where{color:var(--muted);font-size:13.5px;font-weight:600}
+  .checklist{list-style:none;margin:13px 0 0;padding:0;display:grid;gap:9px;font-size:14.5px;font-weight:600}
+  .checklist li{display:flex;align-items:center;gap:10px}
+  .checklist .box{
+    flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;
+    border:2px solid var(--line);color:transparent;background:var(--surface);
+  }
+  .checklist li.done{color:var(--muted)}
+  .checklist li.done .box{background:var(--accent);border-color:var(--accent);color:#fff}
+  .job-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+  .job-actions span{
+    text-align:center;font-weight:800;font-size:13.5px;padding:11px 6px;border-radius:11px;
+    background:var(--accent);color:#fff;
+  }
+  .job-actions span.alt{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
+
+  /* guardian */
+  .guardian-panel{
+    background:linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 65%);
+    color:var(--hero-ink);border-radius:26px;padding:28px 22px;
+  }
+  @media (min-width:820px){.guardian-panel{padding:44px}}
+  .guardian-grid{display:grid;gap:28px}
+  @media (min-width:900px){.guardian-grid{grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}}
+  .guardian-panel h2{font-size:clamp(26px,4.6vw,36px);font-weight:800}
+  .guardian-panel .g-sub{color:var(--hero-muted);margin-top:12px;font-size:16.5px}
+  .g-note{display:flex;gap:10px;margin-top:20px;font-size:14.5px;color:var(--hero-muted);align-items:flex-start}
+  .g-note svg{flex:none;color:#5fd6bd;margin-top:2px}
+  .chat{display:grid;gap:12px}
+  .bubble{border-radius:18px;padding:16px 18px;font-size:15.5px;max-width:92%}
+  .bubble.q{
+    justify-self:end;background:var(--accent);color:#fff;font-weight:700;
+    border-bottom-right-radius:6px;
+  }
+  .bubble.a{
+    justify-self:start;background:rgba(255,255,255,.07);border:1px solid var(--hero-line);
+    border-bottom-left-radius:6px;color:var(--hero-ink);
+  }
+  .bubble.a strong{color:#5fd6bd}
+  .bubble .who{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--hero-muted);margin-bottom:7px}
+  .bubble.q .who{color:rgba(255,255,255,.75)}
+  .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
+  .chips button{
+    min-height:44px;padding:10px 16px;border-radius:999px;
+    background:transparent;border:1px solid var(--hero-line);color:var(--hero-ink);
+    font-weight:700;font-size:14px;text-align:left;
+    transition:background .15s ease,border-color .15s ease;
+  }
+  .chips button:hover{background:rgba(255,255,255,.08)}
+  .chips button[aria-pressed="true"]{background:#fff;color:#0a1e2b;border-color:#fff}
+  .fade-swap{transition:opacity .18s ease}
+  .fade-swap.swap{opacity:0}
+
+  /* pilot */
+  .steps{display:grid;gap:16px;counter-reset:step}
+  @media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
+  .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
+  .step .n{
+    width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:16px;margin-bottom:14px;
+  }
+  .step h3{font-size:18px;font-weight:800}
+  .step p{color:var(--muted);font-size:15px;margin-top:8px}
+  .included{display:flex;flex-wrap:wrap;gap:9px;margin-top:22px}
+  .included span{
+    background:var(--surface);border:1px solid var(--line);border-radius:999px;
+    padding:9px 16px;font-weight:700;font-size:14px;display:inline-flex;gap:8px;align-items:center;
+  }
+  .included svg{color:var(--accent)}
+
+  /* faq */
+  .faq{max-width:760px}
+  .faq details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:10px}
+  .faq summary{
+    min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:14px;
+    padding:14px 18px;font-weight:800;font-size:16px;cursor:pointer;list-style:none;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .plus{flex:none;color:var(--accent);transition:transform .2s ease}
+  .faq details[open ] summary .plus{transform:rotate(45deg)}
+  .faq details p{padding:0 18px 17px;color:var(--muted);font-size:15px}
+
+  /* final cta */
+  .final{
+    background:
+      radial-gradient(640px 360px at 12% -10%,rgba(11,122,102,.4),transparent 62%),
+      linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 65%);
+    color:var(--hero-ink);border-radius:26px;padding:38px 24px;text-align:center;
+  }
+  @media (min-width:820px){.final{padding:60px 48px}}
+  .final h2{font-size:clamp(27px,5vw,40px);font-weight:800;max-width:18em;margin:0 auto}
+  .final p{color:var(--hero-muted);margin:16px auto 0;max-width:36em;font-size:17px}
+  .final .btn{margin-top:28px}
+  .contact-line{margin-top:20px;font-size:15px;color:var(--hero-muted)}
+  .contact-line strong{color:var(--hero-ink)}
+  .contact-line a{color:#5fd6bd;font-weight:700;text-decoration:none;padding:6px 2px;display:inline-block}
+  footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px}
+  .footer-in{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
+  section{scroll-margin-top:76px}
+  @media print{
+    header,.cta-row,.chips{display:none}
+    body{background:#fff}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+      </span>
+      <span>GuardianOps</span>
+    </div>
+    <nav class="lang" aria-label="Language / Valoda / Язык">
+      <span class="lang-opt"><input type="radio" name="guardianops-lang" id="lang-lv" value="lv" checked /><label for="lang-lv">LV</label></span>
+      <span class="lang-opt"><input type="radio" name="guardianops-lang" id="lang-ru" value="ru" /><label for="lang-ru">RU</label></span>
+      <span class="lang-opt"><input type="radio" name="guardianops-lang" id="lang-en" value="en" /><label for="lang-en">EN</label></span>
+    </nav>
+  </div>
+</header>
+
+<div class="lang-block" data-block="lv" lang="lv">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i aria-hidden="true"></i><span data-i18n="pill">Rīga. Meklēju pirmo uzņēmumu pilotam: uzkopšana, restorāns vai viesnīca</span></span>
+      <h1 data-i18n="h1">Darba netrūkst. Bet mēneša beigās naudas <em>mazāk, nekā gaidījāt</em></h1>
+      <p class="hero-sub" data-i18n="heroSub">Pazīstama sajūta? Pieteikums vakarā atnāca WhatsApp, atbildējāt tikai no rīta. Darbinieks saslima, aizvietotāju meklējāt pa telefonu. Piegādātāja pavadzīme guļ mapē, bet ķīmija vai produkti beigušies pašā nepiemērotākajā brīdī. GuardianOps to visu saliek vienā vietā — uzkopšanai, restorānam un viesnīcai — un parāda, kur nauda palika.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Sveiki%2C%20Vladimir%21%0A%0AMums%20ir%20uz%C5%86%C4%93mums%20R%C4%ABg%C4%81%20%28uzkop%C5%A1ana%20/%20restor%C4%81ns%20/%20viesn%C4%ABca%29%2C%20gribu%20paskat%C4%ABties%20demo.%0AUz%C5%86%C4%93mums%3A%0ACik%20mums%20ir%20darbinieku%3A%0AKad%20%C4%93rti%20sazvan%C4%ABties%3A%0A%0APaldies%21">
+          <span data-i18n="ctaDemo">Parādiet man 15 minūtēs</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#screens-lv" data-i18n="ctaScreens">Vispirms paskatīties</a>
+      </div>
+      <div class="hero-note">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note1">Nekas nav jāparaksta</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note2">Parādīšu jūsu telefonā</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note3">Atbildēšu pats, nevis pārdošanas nodaļa</span></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-card" aria-label="Demo">
+        <div class="hc-top">
+          <span data-i18n="hcTitle">Jūsu nauda</span>
+          <span data-i18n="hcPeriod">pēdējās 30 dienās</span>
+        </div>
+        <div class="hc-profit">
+          <span class="big num" data-money="2915">2915 €</span>
+          <span class="badge badge-down num">−43%</span>
+        </div>
+        <div class="hc-label" data-i18n="hcProfitLabel">palika pāri pēc visiem izdevumiem. Pirms mēneša bija vairāk</div>
+        <div class="bars" aria-hidden="true">
+          <i style="height:52%"></i><i style="height:64%"></i><i style="height:58%"></i>
+          <i class="hot" style="height:96%"></i><i style="height:72%"></i><i class="low" style="height:40%"></i>
+        </div>
+        <div class="hc-rows">
+          <div class="hc-row">
+            <span class="k" data-i18n="hcLosses">Atrasti caurumi par</span>
+            <span class="v num"><span data-money="1187">1187 €</span><small data-i18n="hcLossesSub">pieteikumi, objekti mīnusā, tukšas stundas</small></span>
+          </div>
+          <div class="hc-row">
+            <span class="k" data-i18n="hcCause">Kas apēda peļņu</span>
+            <span class="v num"><span data-money="7400">7400 €</span> → <span data-money="9100">9100 €</span><small data-i18n="hcCauseSub">algas pieauga, cenas klientiem ne</small></span>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note" data-i18n="demoNote">Skaitļi šeit ir izdomāti, tikai piemēram. Pilotā liksim iekšā jūsu pasūtījumus, pavadzīmes, algas un izdevumus.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NICHES ================= -->
+<section id="niches-lv">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Ar ko mēs strādājam</h2>
+      <p>Uzkopšana, restorāni un viesnīcas. Darbs katram savs, bet bēda viena: viss turas īpašnieka galvā, mapē ar pavadzīmēm un WhatsApp sarakstēs. Kamēr visu atceraties, viss strādā. Pietiek saslimt vai aizbraukt uz nedēļu — sākas haoss, un nauda aizplūst klusi, pa sīkumam.</p>
+    </div>
+    <div class="niches">
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div>
+        <h3>Uzkopšana</h3>
+        <p class="scene">Diena parasti sākas nevis ar kafiju, bet ar WhatsApp: viena apkopēja saslimusi, otra nevar atrast atslēgas, klients raksta, ka šodien labāk pēc sešiem. Grafiku pārkārtojat pa ceļam, bet vakarā izrādās, ka objektā beigusies ķīmija un cimdi. Un tā katru dienu: darba netrūkst, cilvēku netrūkst, bet jūs visu laiku kaut ko dzēšat pa telefonu.</p>
+        <div class="for">Ko uzskaitām</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Klientu pieteikumi un kurš tiem atbildējis</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grafiks, objekti un kurš kurp brauc</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ķīmija, cimdi, lupatas — kas beidzas</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Cik objekts patiesībā nopelnījis</span></li>
+        </ul>
+      </article>
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+        <h3>Restorāns un kafejnīca</h3>
+        <p class="scene">No rīta piegādātājs atveda produktus, pavadzīmi parakstīja un ielika mapē — tiksim galā vēlāk. Vēlāk nepienāk: pusdienās virtuve prasa vēl lasi, vakarā bārmenis saka, ka vīna palikušas divas pudeles, bet mēneša beigās grāmatvedis jautā, kur palikusi tik liela nauda par produktiem. Norakstīšanu raksta uz lapiņas, lapiņa pazūd.</p>
+        <div class="for">Ko uzskaitām</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Piegādātāju pavadzīmes — ievadījāt, atlikumi atjaunojās</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Produkti un alkohols: kas ir, kas beidzas</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Norakstīšana: sabojāts, sasists, «kaut kur pazudis»</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Virtuves un bāra inventarizācija: iztrūkums redzams uzreiz</span></li>
+        </ul>
+      </article>
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg></div>
+        <h3>Viesnīca un viesu nams</h3>
+        <p class="scene">Viesi izbrauc divpadsmitos, jaunie iebrauc divos. Šajās divās stundās istabenēm jāuzkopj visi numuri, bet veļa no mazgātavas vēl nav atgriezusies. Kādai aizmirsās dvieļi, minibārā trūkst divu pudeļu, un neviens neatceras, vai tās paņēma viesis vai tās vienkārši pazuda. Administrators to visu tur galvā — līdz aizmirst.</p>
+        <div class="for">Ko uzskaitām</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Numuri: kuri uzkopti, kuri vēl ne</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Istabenes un viņu grafiks</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Veļa, dvieļi, ķīmija, šampūni</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Minibārs un iztrūkumi inventarizācijā</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVOICES & STOCK ================= -->
+<section class="screens" id="stock-lv">
+  <div class="wrap">
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag">Pavadzīmes un atlikumi</span>
+        <h3>Ievadījāt pavadzīmi — redzams, kas noliktavā</h3>
+        <p>Nevajag vakarā pārrakstīt papīrus Excel. Piegādātājs atveda preci, pavadzīmi ievadījāt, atlikumi paši atjaunojās.</p>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Redzams, kas beidzas, pirms tas beidzies pavisam</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Inventarizācijā saskaitījāt — starpība redzama uzreiz</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ja kaut kā trūkst, redzams, kur un cik</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title">Noliktava</div><div class="sub">atlikumi šodien</div></div>
+          <span class="badge badge-warn">2 beidzas</span>
+        </div>
+        <div class="list-rows">
+          <div class="row-card invoice-row">
+            <div><div class="main">Pavadzīme no piegādātāja</div><div class="meta">šorīt</div></div>
+            <span class="badge badge-ok">ievadīta</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Grīdas ķīmija</div><div class="meta">palikušas 2 kannas</div></div>
+            <span class="badge badge-warn">beidzas</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Cimdi M</div><div class="meta">1 iepakojums</div></div>
+            <span class="badge badge-warn">beidzas</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Kafijas pupiņas</div><div class="meta">6 kg</div></div>
+            <span class="badge badge-ok">pietiek</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Dvieļi</div><div class="meta">pēc uzskaites 40, saskaitīja 37</div></div>
+            <span class="badge badge-down">trūkst 3</span>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-t">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span>Ko darīt vispirms</span>
+          </div>
+          <span>Grīdas ķīmija beigsies pēc pāris dienām. Pasūtīt tagad, lai nav jābrauc uz veikalu darba vidū?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAINS ================= -->
+<section id="pains-lv">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="painsH">Parasti nauda nepazūd vienā vietā</h2>
+      <p data-i18n="painsSub">Un uzreiz to neredz. Te klientam neatbildēja. Tur objekts izrādījās dārgāks, nekā domāja. Citur cilvēks sēdēja bez darba, bet stundas viņam apmaksāja. Pa vienam sīkums, mēnesī sanāk daudz.</p>
+    </div>
+    <div class="pains">
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>
+        </div>
+        <h3 data-i18n="pain1H">Klientam atbildēja par vēlu</h3>
+        <p data-i18n="pain1P">9 pieteikumi nostāvēja ilgāk par diennakti. Cilvēks uzrakstīja vakarā, no rīta jau bija sarunājis ar citiem. Reti kāds gaida.</p>
+        <div class="amount num"><span data-money="612">612 €</span><small data-i18n="pain1S">varēja nopelnīt, ja atbildētu laikus</small></div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+        </div>
+        <h3 data-i18n="pain2H">Objekts paņemts, bet tas ir mīnusā</h3>
+        <p data-i18n="pain2P">Tādu sanāca 6. Cena it kā normāla, bet ceļš, ķīmija, lieka pusstunda un alga visu apēda. Uzzina par to parasti tad, kad mainīt jau par vēlu.</p>
+        <div class="amount num"><span data-money="347">347 €</span><small data-i18n="pain2S">tik daudz aizgāja mīnusā šajos objektos</small></div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3 data-i18n="pain3H">Cilvēkiem maksā, bet darba nav</h3>
+        <p data-i18n="pain3P">14 apmaksātas stundas bez objekta. Caurumi grafikā, braukāšana pāri visai pilsētai, kāds atbrauca par agru un gaidīja atslēgas.</p>
+        <div class="amount num"><span data-money="228">228 €</span><small data-i18n="pain3S">samaksāts par tukšām stundām</small></div>
+      </article>
+    </div>
+    <div class="pain-total reveal">
+      <p class="t1" data-i18n="painTotal1">Kopā mēnesī: <strong>1187 €</strong> garām kasei</p>
+      <p class="t2" data-i18n="painTotal2">Ja to redz tajā pašā dienā, daļu vēl var glābt. Pēc mēneša atliek tikai saskaitīt.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="screens" id="screens-lv">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="screensH">Ko redz katrs</h2>
+      <p data-i18n="screensSub">Piemērs no uzkopšanas. Restorānā un viesnīcā ekrāni tie paši, tikai objektu vietā — virtuve, bārs un numuri. Īpašniekam nav jālien svešās sarakstēs, darbiniekam jūsu skaitļi nav vajadzīgi. Tāpēc ekrāni ir dažādi.</p>
+    </div>
+
+    <!-- Owner -->
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleOwner">Īpašnieks</span>
+        <h3 data-i18n="ownerH">Atverat telefonu un redzat naudu</h3>
+        <p data-i18n="ownerP">Nevis tabulu ar 40 lapām. Cik ienāca, cik aizgāja algās, degvielā un ķīmijā, un kuri objekti velk uz leju.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT1">Peļņa mēnesī un kas mainījies</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT2">Katrs mīnuss atsevišķi: kur un kāpēc</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT3">Padoms, ar ko sākt, nevis 20 ieteikumu saraksts</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title" data-i18n="hcTitle">Jūsu nauda</div><div class="sub" data-i18n="hcPeriod">pēdējās 30 dienās</div></div>
+          <span class="badge badge-down num">−43%</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k" data-i18n="kProfit">Palika pāri</div><div class="v num" data-money="2915">2915 €</div></div>
+          <div class="kpi"><div class="k" data-i18n="kRevenue">Klienti samaksāja</div><div class="v num" data-money="18720">18 720 €</div></div>
+          <div class="kpi"><div class="k" data-i18n="kLosses">Zaudējumi</div><div class="v num" data-money="1187">1187 €</div></div>
+          <div class="kpi"><div class="k" data-i18n="kSalaries">Algas</div><div class="v num" data-money="9100">9100 €</div></div>
+        </div>
+        <div class="loss-list">
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss1">Klientiem neatbildēja</span><span class="num" data-money="612">612 €</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
+          </div>
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss2">Objekti mīnusā</span><span class="num" data-money="347">347 €</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:57%"></i></div>
+          </div>
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss3">Tukšas stundas</span><span class="num" data-money="228">228 €</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:37%"></i></div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-t">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span data-i18n="aiRecT">Ko darīt vispirms</span>
+          </div>
+          <span data-i18n="aiRecP">Atbildiet diviem klientiem, kuri gaida kopš vakardienas. Pēc tam paskatieties 6 objektus mīnusā: tur cenas, izskatās, sen jāceļ.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manager -->
+    <div class="screen-row flip">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleManager">Administrators</span>
+        <h3 data-i18n="managerH">Pieteikumi nepazūd WhatsApp</h3>
+        <p data-i18n="managerP">No mājaslapas, e-pasta, pa telefonu — viss krīt vienā sarakstā. Ja pieteikums stāv bez atbildes, to redz uzreiz, nevis tad, kad klients jau aizgājis.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT1">Redzams, kurš gaida atbildi un cik ilgi jau gaida</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT2">Atbildes melnraksts gatavs, sūtāt jūs pats</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT3">Kurš šodien objektos, kurš brīvs, kurš saslimis</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title" data-i18n="mTitle">Jaunie pieteikumi</div><div class="sub" data-i18n="mSub">šodien atnāca 3</div></div>
+          <span class="badge badge-warn" data-i18n="mBadge">1 bez atbildes</span>
+        </div>
+        <div class="list-rows">
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE1">Birojs Vecrīgā, uzkopšana 2 reizes nedēļā</div><div class="meta" data-i18n="mE1m">pirms 12 minūtēm, no mājaslapas</div></div>
+            <span class="badge badge-ok" data-i18n="stNew">jauns</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE2">Dzīvoklis Āgenskalnā pēc remonta</div><div class="meta" data-i18n="mE2m">gaida atbildi jau 2 stundas</div></div>
+            <span class="badge badge-warn" data-i18n="stWaiting">jāatbild</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE3">Māja Jūrmalā, ģenerālā uzkopšana</div><div class="meta" data-i18n="mE3m">atbildējām, gaidām, ko teiks par cenu</div></div>
+            <span class="badge badge-ok" data-i18n="stReplied">atbildēts</span>
+          </div>
+        </div>
+        <div class="mock-subhead" data-i18n="mToday">Šodien pa objektiem</div>
+        <div class="list-rows">
+          <div class="row-card sched">
+            <span class="time num">09:00</span><span class="avatar" aria-hidden="true">A</span>
+            <div><div class="main">Anna</div><div class="meta" data-i18n="mJ1">Birojs, Brīvības iela</div></div>
+          </div>
+          <div class="row-card sched">
+            <span class="time num">11:30</span><span class="avatar b" aria-hidden="true">M</span>
+            <div><div class="main">Māris</div><div class="meta" data-i18n="mJ2">Dzīvoklis, Tērbatas iela</div></div>
+          </div>
+          <div class="row-card sched">
+            <span class="time num">14:00</span><span class="avatar c" aria-hidden="true">A+L</span>
+            <div><div class="main">Anna + Līga</div><div class="meta" data-i18n="mJ3">Māja Mārupē, divatā</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee -->
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleEmployee">Darbinieks</span>
+        <h3 data-i18n="employeeH">Annai nav jāmeklē adrese sarakstē</h3>
+        <p data-i18n="employeeP">No rīta atvēra telefonu: kur braukt, cikos, kur atslēgas un kas jādara. Tas arī viss. Svešas algas un peļņu viņai nerāda.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT1">Adrese, laiks un kas jāuzkopj — vienā ekrānā</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT2">Atzīmēja izdarīto un atsūtīja foto</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT3">Nav ķīmijas vai aizslēgts? Nospieda pogu — jūs uzzinājāt uzreiz</span></li>
+        </ul>
+      </div>
+      <div class="mock phone reveal">
+        <div class="phone-screen">
+          <div class="hello" data-i18n="eHello">Labrīt, Anna</div>
+          <div class="today" data-i18n="eToday">Šodien jums 3 objekti</div>
+          <div class="job">
+            <div class="when"><span class="t num">09:00–11:00</span><span class="badge badge-ok" data-i18n="stWorking">jau uz vietas</span></div>
+            <div class="what" data-i18n="eJob1">Birojs, parastā uzkopšana</div>
+            <div class="where" data-i18n="eJob1w">Brīvības iela 21. Atslēgas pie apsardzes</div>
+            <ul class="checklist">
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC1">Virtuve</span></li>
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC2">Tualetes</span></li>
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC3">Atkritumus iznesa</span></li>
+              <li><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC4">Grīdas jāizmazgā</span></li>
+            </ul>
+            <div class="job-actions" aria-hidden="true">
+              <span data-i18n="ePhoto">Atsūtīt foto</span>
+              <span class="alt" data-i18n="eProblem">Kaut kas nav kārtībā</span>
+            </div>
+          </div>
+          <div class="job" style="margin-bottom:0">
+            <div class="when"><span class="t num">14:00–16:30</span><span class="badge badge-warn" data-i18n="stPlanned">pēc pusdienām</span></div>
+            <div class="what" data-i18n="eJob2">Māja, ģenerālā uzkopšana</div>
+            <div class="where" data-i18n="eJob2w">Mārupe, kopā ar Līgu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARDIAN ================= -->
+<section id="guardian-lv">
+  <div class="wrap">
+    <div class="guardian-panel reveal">
+      <div class="guardian-grid">
+        <div>
+          <h2 data-i18n="gH">Var pajautāt tieši: «Kur palika nauda?»</h2>
+          <p class="g-sub" data-i18n="gSub">Guardian paskatīsies jūsu pasūtījumus, pavadzīmes, algas un pieteikumus un atbildēs parastos vārdos. Ar skaitļiem, lai var pārbaudīt.</p>
+          <div class="g-note">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+            <span data-i18n="gNote">Skaitļus viņš ņem no jūsu datiem, nevis izdomā. Klientiem pats neko neraksta: vispirms jūs paskatāties un nospiežat «nosūtīt».</span>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="bubble q fade-swap" id="gQuestion-lv">
+            <div class="who" data-i18n="gYou">Jūs</div>
+            <span id="gQuestionText-lv">Kāpēc šomēnes palika tik maz?</span>
+          </div>
+          <div class="bubble a fade-swap" id="gAnswer-lv">
+            <div class="who">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg>
+              Guardian
+            </div>
+            <span id="gAnswerText-lv">Bija <strong>5114 €</strong>, palika <strong>2915 €</strong>. Algas pieauga no <strong>7400 €</strong> līdz <strong>9100 €</strong>, bet klienti samaksāja tikai par 320 € vairāk. Cenas jūs necēlāt, bet cilvēkiem maksāt sākāt vairāk. Vēl <strong>1187 €</strong> pazuda pieteikumos bez atbildes, objektos mīnusā un tukšās stundās.</span>
+          </div>
+          <div class="chips" role="group" aria-label="Guardian">
+            <button type="button" data-q="0" aria-pressed="true">Kāpēc šomēnes palika tik maz?</button>
+            <button type="button" data-q="1" aria-pressed="false">Kur mēs zaudējam visvairāk?</button>
+            <button type="button" data-q="2" aria-pressed="false">Ar ko mums vispār sākt?</button>
+            <button type="button" data-q="3" aria-pressed="false">Kas mums noliktavā beidzas?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILOT ================= -->
+<section id="pilot-lv" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="pilotH">Paņemšu vienu uzņēmumu Rīgā uz 30 dienām</h2>
+      <p data-i18n="pilotSub">Nevis desmit uzreiz. Vienu. Lai pats tiktu skaidrībā ar jūsu darbu, nevis atsūtītu instrukcijas un pazustu. Ja mēnesī labumu neredzēsiet — šķirsimies, un viss.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="n num">1</div>
+        <h3 data-i18n="step1H">Vispirms vienkārši parādīšu</h3>
+        <p data-i18n="step1P">15 minūtes jūsu telefonā, uz piemēra augšā. Bez prezentācijām ar 50 slaidiem. Nepatiks — tā arī pateiksiet.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n num">2</div>
+        <h3 data-i18n="step2H">Pēc tam pieslēgsim jūsu darbu</h3>
+        <p data-i18n="step2P">Jūsu klientus, darbiniekus un grafiku. Iestatīšu es, no jums vajag tikai datus un pusstundu, lai visu pārbaudītu.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n num">3</div>
+        <h3 data-i18n="step3H">Mēnesi skatāties savus skaitļus</h3>
+        <p data-i18n="step3P">Katru rītu redzams, ko nopelnījāt un kur zaudējāt. Pēc 30 dienām paši izlemsiet, vajag jums to vai ne.</p>
+      </article>
+    </div>
+    <div class="included reveal" aria-label="Pilot">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc1">Pieteikumi no e-pasta un WhatsApp</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc2">Grafiks un kurš ir brīvs</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc3">Uzdevumi darbiniekiem telefonā</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Pavadzīmes un atlikumi noliktavā</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc4">Īpašnieka nauda vienā ekrānā</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, kurš atbild uz jautājumiem</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq-lv" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="faqH">Ko parasti jautā</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span data-i18n="faq1Q">Mums viss ir Excel un WhatsApp. Tā ir problēma?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq1A">Nē, visiem tā ir. Sāksim ar pieteikumiem un grafiku, Excel pagaidām paliks. Pēc tam paši izlemsiet, ko vēl pārcelt.</p>
+      </details>
+      <details>
+        <summary><span data-i18n="faq2Q">Cik daudz laika tas prasīs no mums?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq2A">Paskatīties — 15 minūtes. Iestatīšana galvenokārt ir mans darbs. Darbiniekiem no rīta jāatver telefons, nevis jāšķirsta sarakste.</p>
+      </details>
+      <details>
+        <summary><span data-i18n="faq3Q">Un mūsu klientus un cenas — kurš tos redzēs?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq3A">Tikai jūs un jūsu cilvēki, katram sava pieeja. Darbinieks redz savus uzdevumus, nevis jūsu cenas. Dati stāv uz serveriem Eiropā.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 data-i18n="finalH">Gribat, saskaitīsim uz jūsu skaitļiem?</h2>
+      <p data-i18n="finalP">Uzrakstiet man pāris vārdus par savu uzņēmumu. Parādīšu demo 15 minūtēs, tālāk izlemsiet paši. Pārdot ar varu netaisos — man vajag pilotu, nevis nejaušu klientu.</p>
+      <a class="btn btn-primary" data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Sveiki%2C%20Vladimir%21%0A%0AMums%20ir%20uz%C5%86%C4%93mums%20R%C4%ABg%C4%81%20%28uzkop%C5%A1ana%20/%20restor%C4%81ns%20/%20viesn%C4%ABca%29%2C%20gribu%20paskat%C4%ABties%20demo.%0AUz%C5%86%C4%93mums%3A%0ACik%20mums%20ir%20darbinieku%3A%0AKad%20%C4%93rti%20sazvan%C4%ABties%3A%0A%0APaldies%21">
+        <span data-i18n="ctaDemo2">Uzrakstīt Vladimiram</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <p class="contact-line">
+        <strong data-i18n="contactName">Vladimirs</strong> · GuardianOps<br />
+        <a data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Sveiki%2C%20Vladimir%21%0A%0AMums%20ir%20uz%C5%86%C4%93mums%20R%C4%ABg%C4%81%20%28uzkop%C5%A1ana%20/%20restor%C4%81ns%20/%20viesn%C4%ABca%29%2C%20gribu%20paskat%C4%ABties%20demo.%0AUz%C5%86%C4%93mums%3A%0ACik%20mums%20ir%20darbinieku%3A%0AKad%20%C4%93rti%20sazvan%C4%ABties%3A%0A%0APaldies%21">guardianops.lv@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>GuardianOps · <span data-i18n="footerCity">Rīga</span></span>
+    <span data-i18n="footerNote">Skaitļi lapā ir piemērs. Īstos saskaitīsim jau uz jūsu datiem.</span>
+  </div>
+</footer>
+</div>
+
+<div class="lang-block" data-block="ru" lang="ru">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i aria-hidden="true"></i><span data-i18n="pill">Рига. Ищу первую компанию для пилота: клининг, ресторан или отель</span></span>
+      <h1 data-i18n="h1">Работа есть. А денег в конце месяца — <em>меньше, чем ждали</em></h1>
+      <p class="hero-sub" data-i18n="heroSub">Знакомо? Заявка пришла в WhatsApp вечером, ответили только утром. Сотрудник заболел, замену искали по телефону. Накладная от поставщика лежит в папке, а химия или продукты закончились в самый неподходящий момент. GuardianOps собирает это в одном месте — для клининга, ресторана и отеля — и показывает, где именно ушли деньги.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-mailto href="mailto:guardianops.lv@gmail.com?subject=%D0%94%D0%B5%D0%BC%D0%BE%20GuardianOps&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%21%0A%0A%D0%A3%20%D0%BD%D0%B0%D1%81%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%A0%D0%B8%D0%B3%D0%B5%20%28%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20/%20%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20/%20%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%29%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE.%0A%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%83%20%D0%BD%D0%B0%D1%81%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%3A%0A%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%83%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C%D1%81%D1%8F%3A%0A%0A%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%21">
+          <span data-i18n="ctaDemo">Показать мне за 15 минут</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#screens-ru" data-i18n="ctaScreens">Сначала посмотреть</a>
+      </div>
+      <div class="hero-note">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note1">Ничего подписывать не надо</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note2">Покажу на вашем телефоне</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note3">Отвечу сам, не отдел продаж</span></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-card" aria-label="Demo">
+        <div class="hc-top">
+          <span data-i18n="hcTitle">Ваши деньги</span>
+          <span data-i18n="hcPeriod">за последние 30 дней</span>
+        </div>
+        <div class="hc-profit">
+          <span class="big num" data-money="2915">2 915 €</span>
+          <span class="badge badge-down num">−43%</span>
+        </div>
+        <div class="hc-label" data-i18n="hcProfitLabel">осталось после всех расходов. Месяцем раньше было больше</div>
+        <div class="bars" aria-hidden="true">
+          <i style="height:52%"></i><i style="height:64%"></i><i style="height:58%"></i>
+          <i class="hot" style="height:96%"></i><i style="height:72%"></i><i class="low" style="height:40%"></i>
+        </div>
+        <div class="hc-rows">
+          <div class="hc-row">
+            <span class="k" data-i18n="hcLosses">Нашлось дыр на</span>
+            <span class="v num"><span data-money="1187">1 187 €</span><small data-i18n="hcLossesSub">заявки, убыточные объекты, пустые часы</small></span>
+          </div>
+          <div class="hc-row">
+            <span class="k" data-i18n="hcCause">Что съело прибыль</span>
+            <span class="v num"><span data-money="7400">7 400 €</span> → <span data-money="9100">9 100 €</span><small data-i18n="hcCauseSub">зарплаты выросли, цены клиентам — нет</small></span>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note" data-i18n="demoNote">Цифры здесь выдуманные, для примера. В пилоте подставим ваши заказы, накладные, зарплаты и расходы.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NICHES ================= -->
+<section id="niches-ru">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>С кем мы работаем</h2>
+      <p>Клининг, рестораны и отели. Работа у всех разная, а беда одна: всё держится на голове владельца, папке с накладными и переписке в WhatsApp. Пока вы всё помните — работает. Стоит заболеть или уехать на неделю — начинается хаос, а деньги утекают тихо, по мелочи.</p>
+    </div>
+    <div class="niches">
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div>
+        <h3>Клининг</h3>
+        <p class="scene">День обычно начинается не с кофе, а с WhatsApp: одна уборщица заболела, вторая не может найти ключи, клиент пишет, что сегодня лучше после шести. Вы перекраиваете график на ходу, а вечером выясняется, что на объекте закончилась химия и перчатки. И так каждый день: работа есть, люди есть, а вы всё время что-то тушите по телефону.</p>
+        <div class="for">Что ведём</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Заявки клиентов и кто им ответил</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>График, объекты и кто куда едет</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Химия, перчатки, тряпки — что заканчивается</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Сколько объект реально заработал</span></li>
+        </ul>
+      </article>
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+        <h3>Ресторан и кафе</h3>
+        <p class="scene">Утром поставщик привёз продукты, накладную подписали и положили в папку — разберёмся потом. Потом не наступает: в обед кухня просит ещё лосося, вечером бармен говорит, что вина осталось две бутылки, а в конце месяца бухгалтер спрашивает, куда делось столько денег на продукты. Списания пишут на листочке, листочек теряется.</p>
+        <div class="for">Что ведём</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Накладные поставщиков — ввели, остатки обновились</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Продукты и алкоголь: что есть, что заканчивается</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Списания: испорченное, разбитое, «куда-то делось»</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Инвентаризация кухни и бара: недостача видна сразу</span></li>
+        </ul>
+      </article>
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg></div>
+        <h3>Отель и гостевой дом</h3>
+        <p class="scene">Гости выезжают в двенадцать, новые заезжают в два. За эти два часа горничные должны убрать все номера, а бельё из прачечной ещё не вернулось. Кто-то забыл полотенца, в мини-баре не хватает двух бутылок, и никто не помнит, брал их гость или они просто пропали. Администратор всё это держит в голове — пока не забудет.</p>
+        <div class="for">Что ведём</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Номера: какие убраны, какие ещё нет</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Горничные и их график</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Бельё, полотенца, химия, шампуни</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Мини-бар и недостачи при инвентаризации</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVOICES & STOCK ================= -->
+<section class="screens" id="stock-ru">
+  <div class="wrap">
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag">Накладные и остатки</span>
+        <h3>Ввели накладную — видно, что на складе</h3>
+        <p>Не надо вечером переписывать бумажки в Excel. Поставщик привёз товар, вы ввели накладную, остатки обновились сами.</p>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Видно, что заканчивается, до того как закончилось совсем</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>При инвентаризации посчитали — расхождение видно сразу</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Если чего-то не хватает, видно, где и сколько</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title">Склад</div><div class="sub">остатки на сегодня</div></div>
+          <span class="badge badge-warn">2 заканчивается</span>
+        </div>
+        <div class="list-rows">
+          <div class="row-card invoice-row">
+            <div><div class="main">Накладная от поставщика</div><div class="meta">сегодня утром</div></div>
+            <span class="badge badge-ok">введена</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Химия для полов</div><div class="meta">осталось 2 канистры</div></div>
+            <span class="badge badge-warn">заканчивается</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Перчатки M</div><div class="meta">1 упаковка</div></div>
+            <span class="badge badge-warn">заканчивается</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Кофе в зёрнах</div><div class="meta">6 кг</div></div>
+            <span class="badge badge-ok">хватает</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Полотенца</div><div class="meta">по учёту 40, посчитали 37</div></div>
+            <span class="badge badge-down">недостача 3</span>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-t">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span>Что сделать сначала</span>
+          </div>
+          <span>Химия для полов закончится через пару дней. Заказать сейчас, чтобы не ехать в магазин посреди работы?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAINS ================= -->
+<section id="pains-ru">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="painsH">Обычно деньги уходят не в одном месте</h2>
+      <p data-i18n="painsSub">И не сразу заметно. Тут не ответили клиенту. Там объект оказался дороже, чем думали. Где-то человек сидел без работы, но часы ему оплатили. По отдельности мелочь, за месяц набегает.</p>
+    </div>
+    <div class="pains">
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>
+        </div>
+        <h3 data-i18n="pain1H">Клиенту ответили слишком поздно</h3>
+        <p data-i18n="pain1P">9 заявок провисели больше суток. Человек написал вечером, утром уже договорился с другими. Редко кто ждёт.</p>
+        <div class="amount num"><span data-money="612">612 €</span><small data-i18n="pain1S">могли заработать, если бы ответили вовремя</small></div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+        </div>
+        <h3 data-i18n="pain2H">Объект взяли, а он в минус</h3>
+        <p data-i18n="pain2P">Таких набралось 6. Цена вроде нормальная, но дорога, химия, лишние полчаса и зарплата всё съели. Узнаёшь об этом обычно, когда уже поздно что-то менять.</p>
+        <div class="amount num"><span data-money="347">347 €</span><small data-i18n="pain2S">ушло в минус на этих объектах</small></div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3 data-i18n="pain3H">Людям платят, а работы нет</h3>
+        <p data-i18n="pain3P">14 оплаченных часов без объекта. Окна в графике, поездки через весь город, кто-то приехал раньше и ждал ключи.</p>
+        <div class="amount num"><span data-money="228">228 €</span><small data-i18n="pain3S">заплатили за пустые часы</small></div>
+      </article>
+    </div>
+    <div class="pain-total reveal">
+      <p class="t1" data-i18n="painTotal1">Итого за месяц: <strong>1 187 €</strong> мимо кассы</p>
+      <p class="t2" data-i18n="painTotal2">Если видеть это в тот же день, часть ещё можно спасти. Через месяц уже только считать.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="screens" id="screens-ru">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="screensH">Что видит каждый</h2>
+      <p data-i18n="screensSub">Пример из клининга. В ресторане и отеле экраны те же, только вместо объектов — кухня, бар и номера. Владелец не должен лезть в чужие переписки, сотруднику не нужны ваши цифры. Поэтому экраны разные.</p>
+    </div>
+
+    <!-- Owner -->
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleOwner">Владелец</span>
+        <h3 data-i18n="ownerH">Вы открываете телефон и видите деньги</h3>
+        <p data-i18n="ownerP">Не таблицу на 40 вкладок. Сколько пришло, сколько ушло на зарплаты, бензин и химию, и какие объекты тянут вниз.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT1">Прибыль за месяц и что изменилось</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT2">Каждый минус отдельно: где и почему</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT3">Подсказка, с чего начать, а не список из 20 советов</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title" data-i18n="hcTitle">Ваши деньги</div><div class="sub" data-i18n="hcPeriod">за последние 30 дней</div></div>
+          <span class="badge badge-down num">−43%</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k" data-i18n="kProfit">Осталось</div><div class="v num" data-money="2915">2 915 €</div></div>
+          <div class="kpi"><div class="k" data-i18n="kRevenue">Клиенты заплатили</div><div class="v num" data-money="18720">18 720 €</div></div>
+          <div class="kpi"><div class="k" data-i18n="kLosses">Потери</div><div class="v num" data-money="1187">1 187 €</div></div>
+          <div class="kpi"><div class="k" data-i18n="kSalaries">Зарплаты</div><div class="v num" data-money="9100">9 100 €</div></div>
+        </div>
+        <div class="loss-list">
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss1">Не ответили клиентам</span><span class="num" data-money="612">612 €</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
+          </div>
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss2">Объекты в минус</span><span class="num" data-money="347">347 €</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:57%"></i></div>
+          </div>
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss3">Пустые часы</span><span class="num" data-money="228">228 €</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:37%"></i></div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-t">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span data-i18n="aiRecT">Что сделать сначала</span>
+          </div>
+          <span data-i18n="aiRecP">Ответьте двум клиентам, которые ждут со вчера. Потом посмотрите 6 убыточных объектов: там, похоже, цены давно пора поднять.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manager -->
+    <div class="screen-row flip">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleManager">Администратор</span>
+        <h3 data-i18n="managerH">Заявки не теряются в WhatsApp</h3>
+        <p data-i18n="managerP">С сайта, из почты, по телефону — всё падает в один список. Если заявка висит без ответа, это видно сразу, а не когда клиент уже ушёл.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT1">Видно, кто ждёт ответа и сколько уже ждёт</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT2">Черновик ответа готов, отправляете вы сами</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT3">Кто сегодня на объектах, кто свободен, кто заболел</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title" data-i18n="mTitle">Новые заявки</div><div class="sub" data-i18n="mSub">сегодня пришли 3</div></div>
+          <span class="badge badge-warn" data-i18n="mBadge">1 без ответа</span>
+        </div>
+        <div class="list-rows">
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE1">Офис в Вецриге, уборка 2 раза в неделю</div><div class="meta" data-i18n="mE1m">12 минут назад, с сайта</div></div>
+            <span class="badge badge-ok" data-i18n="stNew">новая</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE2">Квартира в Агенскалнсе после ремонта</div><div class="meta" data-i18n="mE2m">ждёт ответа уже 2 часа</div></div>
+            <span class="badge badge-warn" data-i18n="stWaiting">надо ответить</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE3">Дом в Юрмале, генеральная</div><div class="meta" data-i18n="mE3m">ответили, ждём, что скажет по цене</div></div>
+            <span class="badge badge-ok" data-i18n="stReplied">ответили</span>
+          </div>
+        </div>
+        <div class="mock-subhead" data-i18n="mToday">Сегодня по объектам</div>
+        <div class="list-rows">
+          <div class="row-card sched">
+            <span class="time num">09:00</span><span class="avatar" aria-hidden="true">A</span>
+            <div><div class="main">Anna</div><div class="meta" data-i18n="mJ1">Офис, Бривибас</div></div>
+          </div>
+          <div class="row-card sched">
+            <span class="time num">11:30</span><span class="avatar b" aria-hidden="true">M</span>
+            <div><div class="main">Māris</div><div class="meta" data-i18n="mJ2">Квартира, Тербатас</div></div>
+          </div>
+          <div class="row-card sched">
+            <span class="time num">14:00</span><span class="avatar c" aria-hidden="true">A+L</span>
+            <div><div class="main">Anna + Līga</div><div class="meta" data-i18n="mJ3">Дом в Марупе, вдвоём</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee -->
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleEmployee">Сотрудник</span>
+        <h3 data-i18n="employeeH">Анне не надо искать адрес в переписке</h3>
+        <p data-i18n="employeeP">Утром открыла телефон: куда ехать, во сколько, где ключи и что сделать. Всё. Чужие зарплаты и прибыль ей не показываются.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT1">Адрес, время и что убрать — на одном экране</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT2">Отметила сделанное и скинула фото</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT3">Нет химии или закрыто? Нажала кнопку — вы узнали сразу</span></li>
+        </ul>
+      </div>
+      <div class="mock phone reveal">
+        <div class="phone-screen">
+          <div class="hello" data-i18n="eHello">Доброе утро, Анна</div>
+          <div class="today" data-i18n="eToday">Сегодня у вас 3 объекта</div>
+          <div class="job">
+            <div class="when"><span class="t num">09:00–11:00</span><span class="badge badge-ok" data-i18n="stWorking">уже на месте</span></div>
+            <div class="what" data-i18n="eJob1">Офис, обычная уборка</div>
+            <div class="where" data-i18n="eJob1w">Бривибас 21. Ключи у охраны</div>
+            <ul class="checklist">
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC1">Кухня</span></li>
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC2">Туалеты</span></li>
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC3">Мусор вынесла</span></li>
+              <li><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC4">Полы помыть</span></li>
+            </ul>
+            <div class="job-actions" aria-hidden="true">
+              <span data-i18n="ePhoto">Скинуть фото</span>
+              <span class="alt" data-i18n="eProblem">Что-то не так</span>
+            </div>
+          </div>
+          <div class="job" style="margin-bottom:0">
+            <div class="when"><span class="t num">14:00–16:30</span><span class="badge badge-warn" data-i18n="stPlanned">после обеда</span></div>
+            <div class="what" data-i18n="eJob2">Дом, генеральная уборка</div>
+            <div class="where" data-i18n="eJob2w">Марупе, вместе с Лигой</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARDIAN ================= -->
+<section id="guardian-ru">
+  <div class="wrap">
+    <div class="guardian-panel reveal">
+      <div class="guardian-grid">
+        <div>
+          <h2 data-i18n="gH">Можно спросить прямо: «Куда делись деньги?»</h2>
+          <p class="g-sub" data-i18n="gSub">Guardian посмотрит ваши заказы, накладные, зарплаты и заявки и ответит обычными словами. С цифрами, чтобы можно было проверить.</p>
+          <div class="g-note">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+            <span data-i18n="gNote">Цифры он берёт из ваших данных, а не придумывает. Клиентам сам ничего не пишет: сначала вы смотрите и нажимаете «отправить».</span>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="bubble q fade-swap" id="gQuestion-ru">
+            <div class="who" data-i18n="gYou">Вы</div>
+            <span id="gQuestionText-ru">Почему в этом месяце осталось так мало?</span>
+          </div>
+          <div class="bubble a fade-swap" id="gAnswer-ru">
+            <div class="who">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg>
+              Guardian
+            </div>
+            <span id="gAnswerText-ru">Было <strong>5 114 €</strong>, стало <strong>2 915 €</strong>. Зарплаты выросли с <strong>7 400 €</strong> до <strong>9 100 €</strong>, а клиенты заплатили всего на 320 € больше. Цены вы не поднимали, а платить людям стали больше. Плюс ещё <strong>1 187 €</strong> потерялось на заявках без ответа, убыточных объектах и пустых часах.</span>
+          </div>
+          <div class="chips" role="group" aria-label="Guardian">
+            <button type="button" data-q="0" aria-pressed="true">Почему в этом месяце осталось так мало?</button>
+            <button type="button" data-q="1" aria-pressed="false">Где мы теряем больше всего?</button>
+            <button type="button" data-q="2" aria-pressed="false">С чего нам вообще начать?</button>
+            <button type="button" data-q="3" aria-pressed="false">Что у нас заканчивается на складе?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILOT ================= -->
+<section id="pilot-ru" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="pilotH">Возьму одну компанию в Риге на 30 дней</h2>
+      <p data-i18n="pilotSub">Не десять сразу. Одну. Чтобы самому разобраться в вашей работе, а не присылать инструкции и пропадать. Если за месяц пользы не увидите — разойдёмся, и всё.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="n num">1</div>
+        <h3 data-i18n="step1H">Сначала просто покажу</h3>
+        <p data-i18n="step1P">15 минут на вашем телефоне, на примере выше. Без презентаций на 50 слайдов. Не зайдёт — так и скажете.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n num">2</div>
+        <h3 data-i18n="step2H">Потом подключим вашу работу</h3>
+        <p data-i18n="step2P">Ваши клиенты, сотрудники и график. Настраивать буду я, от вас нужны только данные и полчаса, чтобы всё проверить.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n num">3</div>
+        <h3 data-i18n="step3H">Месяц смотрите свои цифры</h3>
+        <p data-i18n="step3P">Каждое утро видно, что заработали и где потеряли. Через 30 дней сами решите, надо оно вам или нет.</p>
+      </article>
+    </div>
+    <div class="included reveal" aria-label="Pilot">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc1">Заявки из почты и WhatsApp</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc2">График и кто свободен</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc3">Задания сотрудникам в телефон</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Накладные и остатки на складе</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc4">Деньги владельца на одном экране</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, который отвечает на вопросы</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq-ru" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="faqH">Что обычно спрашивают</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span data-i18n="faq1Q">У нас всё в Excel и WhatsApp. Это проблема?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq1A">Нет, у всех так. Начнём с заявок и графика, Excel пока останется. Потом сами решите, что ещё переносить.</p>
+      </details>
+      <details>
+        <summary><span data-i18n="faq2Q">Сколько времени это займёт у нас?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq2A">Посмотреть — 15 минут. Настроить — в основном моя работа. Сотрудникам надо только открывать телефон утром вместо того, чтобы листать переписку.</p>
+      </details>
+      <details>
+        <summary><span data-i18n="faq3Q">А наши клиенты и цены — кто их увидит?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq3A">Только вы и ваши люди, у каждого свой доступ. Сотрудник видит свои задания, а не ваши цены. Данные лежат на серверах в Европе.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 data-i18n="finalH">Хотите, посчитаем на ваших цифрах?</h2>
+      <p data-i18n="finalP">Напишите мне пару слов о вашей компании. Покажу демо за 15 минут, а дальше сами решите. Продавать в лоб не буду — мне нужен пилот, а не случайный клиент.</p>
+      <a class="btn btn-primary" data-mailto href="mailto:guardianops.lv@gmail.com?subject=%D0%94%D0%B5%D0%BC%D0%BE%20GuardianOps&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%21%0A%0A%D0%A3%20%D0%BD%D0%B0%D1%81%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%A0%D0%B8%D0%B3%D0%B5%20%28%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20/%20%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20/%20%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%29%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE.%0A%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%83%20%D0%BD%D0%B0%D1%81%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%3A%0A%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%83%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C%D1%81%D1%8F%3A%0A%0A%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%21">
+        <span data-i18n="ctaDemo2">Написать Владимиру</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <p class="contact-line">
+        <strong data-i18n="contactName">Владимир</strong> · GuardianOps<br />
+        <a data-mailto href="mailto:guardianops.lv@gmail.com?subject=%D0%94%D0%B5%D0%BC%D0%BE%20GuardianOps&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%21%0A%0A%D0%A3%20%D0%BD%D0%B0%D1%81%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%A0%D0%B8%D0%B3%D0%B5%20%28%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20/%20%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20/%20%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%29%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE.%0A%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%83%20%D0%BD%D0%B0%D1%81%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%3A%0A%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%83%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C%D1%81%D1%8F%3A%0A%0A%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%21">guardianops.lv@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>GuardianOps · <span data-i18n="footerCity">Рига</span></span>
+    <span data-i18n="footerNote">Цифры на странице — пример. Настоящие посчитаем уже на ваших данных.</span>
+  </div>
+</footer>
+</div>
+
+<div class="lang-block" data-block="en" lang="en">
+<!-- ================= HERO ================= -->
+<div class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i aria-hidden="true"></i><span data-i18n="pill">Riga. Looking for the first pilot company: cleaning, a restaurant or a hotel</span></span>
+      <h1 data-i18n="h1">Plenty of work. But at month's end there's <em>less money than you expected</em></h1>
+      <p class="hero-sub" data-i18n="heroSub">Sound familiar? A customer messaged on WhatsApp in the evening, you replied in the morning. Someone called in sick and you hunted for cover by phone. The supplier's invoice is sitting in a folder, and the chemicals or the food ran out at the worst moment. GuardianOps puts all of that in one place, for cleaning companies, restaurants and hotels, and shows where the money went.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Hi%20Vladimir%2C%0A%0AWe%20run%20a%20company%20in%20Riga%20%28cleaning%20/%20restaurant%20/%20hotel%29%20and%20I%27d%20like%20to%20see%20the%20demo.%0ACompany%3A%0AHow%20many%20staff%20we%20have%3A%0AGood%20time%20for%20a%20call%3A%0A%0AThanks%21">
+          <span data-i18n="ctaDemo">Show me in 15 minutes</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#screens-en" data-i18n="ctaScreens">Let me look first</a>
+      </div>
+      <div class="hero-note">
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note1">Nothing to sign</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note2">I'll show it on your phone</span></span>
+        <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="note3">You get me, not a sales department</span></span>
+      </div>
+    </div>
+
+    <div>
+      <div class="hero-card" aria-label="Demo">
+        <div class="hc-top">
+          <span data-i18n="hcTitle">Your money</span>
+          <span data-i18n="hcPeriod">last 30 days</span>
+        </div>
+        <div class="hc-profit">
+          <span class="big num" data-money="2915">€2,915</span>
+          <span class="badge badge-down num">−43%</span>
+        </div>
+        <div class="hc-label" data-i18n="hcProfitLabel">left after all costs. A month ago it was more</div>
+        <div class="bars" aria-hidden="true">
+          <i style="height:52%"></i><i style="height:64%"></i><i style="height:58%"></i>
+          <i class="hot" style="height:96%"></i><i style="height:72%"></i><i class="low" style="height:40%"></i>
+        </div>
+        <div class="hc-rows">
+          <div class="hc-row">
+            <span class="k" data-i18n="hcLosses">Holes found worth</span>
+            <span class="v num"><span data-money="1187">€1,187</span><small data-i18n="hcLossesSub">enquiries, jobs at a loss, empty hours</small></span>
+          </div>
+          <div class="hc-row">
+            <span class="k" data-i18n="hcCause">What ate the profit</span>
+            <span class="v num"><span data-money="7400">€7,400</span> → <span data-money="9100">€9,100</span><small data-i18n="hcCauseSub">wages went up, your prices didn't</small></span>
+          </div>
+        </div>
+      </div>
+      <p class="demo-note" data-i18n="demoNote">These numbers are made up, just an example. In the pilot we put in your jobs, invoices, wages and costs.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ================= NICHES ================= -->
+<section id="niches-en">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2>Who we work with</h2>
+      <p>Cleaning companies, restaurants and hotels. The work is different, the headache is the same: everything lives in the owner's head, a folder of invoices and a pile of WhatsApp chats. While you remember it all, it works. Get sick or go away for a week and it falls apart, with money leaking out quietly, a bit at a time.</p>
+    </div>
+    <div class="niches">
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15Z"/></svg></div>
+        <h3>Cleaning</h3>
+        <p class="scene">The day usually starts not with coffee but with WhatsApp: one cleaner is sick, another can't find the keys, a customer writes that today after six would suit better. You redo the schedule on the fly, and by evening it turns out the job has run out of chemicals and gloves. Every day like that: plenty of work, plenty of people, and you putting out fires by phone.</p>
+        <div class="for">What we keep track of</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Customer enquiries and who replied</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The schedule, the jobs, who goes where</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Chemicals, gloves, cloths — what's running low</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>What each job actually earned</span></li>
+        </ul>
+      </article>
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></div>
+        <h3>Restaurant and café</h3>
+        <p class="scene">In the morning the supplier drops off the food, someone signs the invoice and puts it in a folder — we'll deal with it later. Later never comes: at lunch the kitchen wants more salmon, in the evening the bartender says there are two bottles of wine left, and at the end of the month the accountant asks where all that money for food went. Write-offs get scribbled on a bit of paper, and the paper gets lost.</p>
+        <div class="for">What we keep track of</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Supplier invoices — enter one, stock updates</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Food and alcohol: what's there, what's running low</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Write-offs: spoiled, broken, “just vanished”</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kitchen and bar stocktakes: any shortfall shows at once</span></li>
+        </ul>
+      </article>
+      <article class="niche reveal">
+        <div class="niche-ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20v-8a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v8"/><path d="M4 10V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4"/><path d="M12 4v6"/><path d="M2 18h20"/></svg></div>
+        <h3>Hotel and guest house</h3>
+        <p class="scene">Guests check out at twelve, the next ones arrive at two. In those two hours the housekeepers have to turn every room around, and the linen still isn't back from the laundry. Someone forgot the towels, two bottles are missing from the mini-bar, and nobody remembers whether a guest took them or they simply vanished. The front desk holds all of it in their head — until they forget.</p>
+        <div class="for">What we keep track of</div>
+        <ul class="niche-list">
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Rooms: which are done, which aren't yet</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Housekeepers and their shifts</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Linen, towels, chemicals, shampoo</span></li>
+            <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>The mini-bar, and what's missing at the stocktake</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= INVOICES & STOCK ================= -->
+<section class="screens" id="stock-en">
+  <div class="wrap">
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag">Invoices and stock</span>
+        <h3>Enter the invoice, see what's in stock</h3>
+        <p>No rewriting bits of paper into Excel in the evening. The supplier delivers, you enter the invoice, and the stock levels update themselves.</p>
+        <ul class="ticks">
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>See what's running low before it runs out completely</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Count it at a stocktake and any difference shows up at once</span></li>
+          <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>If something's missing, you can see where and how much</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title">Stockroom</div><div class="sub">levels today</div></div>
+          <span class="badge badge-warn">2 running low</span>
+        </div>
+        <div class="list-rows">
+          <div class="row-card invoice-row">
+            <div><div class="main">Supplier invoice</div><div class="meta">this morning</div></div>
+            <span class="badge badge-ok">entered</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Floor chemical</div><div class="meta">2 canisters left</div></div>
+            <span class="badge badge-warn">running low</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Gloves, size M</div><div class="meta">1 pack</div></div>
+            <span class="badge badge-warn">running low</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Coffee beans</div><div class="meta">6 kg</div></div>
+            <span class="badge badge-ok">enough</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main">Towels</div><div class="meta">40 on the books, counted 37</div></div>
+            <span class="badge badge-down">3 short</span>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-t">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span>Do this first</span>
+          </div>
+          <span>The floor chemical will run out in a couple of days. Order more now, so nobody has to run to the shop mid-shift?</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PAINS ================= -->
+<section id="pains-en">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="painsH">Money usually doesn't leak in one place</h2>
+      <p data-i18n="painsSub">And you don't see it right away. A customer never got a reply. A job cost more than you thought. Someone sat idle but still got paid for the hours. Small things on their own. Over a month they add up.</p>
+    </div>
+    <div class="pains">
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg>
+        </div>
+        <h3 data-i18n="pain1H">The customer got a reply too late</h3>
+        <p data-i18n="pain1P">9 enquiries sat for more than a day. Someone wrote in the evening and by morning had already booked somebody else. People rarely wait.</p>
+        <div class="amount num"><span data-money="612">€612</span><small data-i18n="pain1S">you could have earned if you'd replied in time</small></div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></svg>
+        </div>
+        <h3 data-i18n="pain2H">You took the job, and it lost money</h3>
+        <p data-i18n="pain2P">There were 6 of those. The price looked fine, but the drive, the chemicals, an extra half hour and the wage ate it all. You usually find out when it's too late to change anything.</p>
+        <div class="amount num"><span data-money="347">€347</span><small data-i18n="pain2S">lost on those jobs</small></div>
+      </article>
+      <article class="pain reveal">
+        <div class="pain-ico" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        </div>
+        <h3 data-i18n="pain3H">People get paid, but there's no work</h3>
+        <p data-i18n="pain3P">14 paid hours with no job. Gaps in the schedule, driving across town, someone arrived early and waited for the keys.</p>
+        <div class="amount num"><span data-money="228">€228</span><small data-i18n="pain3S">paid for empty hours</small></div>
+      </article>
+    </div>
+    <div class="pain-total reveal">
+      <p class="t1" data-i18n="painTotal1">All together for the month: <strong>€1,187</strong> gone</p>
+      <p class="t2" data-i18n="painTotal2">See it the same day and some of it can still be saved. A month later all you can do is add it up.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCREENS ================= -->
+<section class="screens" id="screens-en">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="screensH">Who sees what</h2>
+      <p data-i18n="screensSub">Shown on a cleaning company. In a restaurant or hotel the screens are the same, only it's the kitchen, the bar and the rooms instead of jobs. The owner shouldn't dig through other people's chats, and staff don't need your numbers. So the screens are different.</p>
+    </div>
+
+    <!-- Owner -->
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleOwner">Owner</span>
+        <h3 data-i18n="ownerH">You open your phone and see the money</h3>
+        <p data-i18n="ownerP">Not a spreadsheet with 40 tabs. What came in, what went on wages, petrol and chemicals, and which jobs are dragging you down.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT1">Profit for the month and what changed</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT2">Every loss on its own: where and why</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="ownerT3">A hint on where to start, not a list of 20 tips</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title" data-i18n="hcTitle">Your money</div><div class="sub" data-i18n="hcPeriod">last 30 days</div></div>
+          <span class="badge badge-down num">−43%</span>
+        </div>
+        <div class="kpis">
+          <div class="kpi"><div class="k" data-i18n="kProfit">Left over</div><div class="v num" data-money="2915">€2,915</div></div>
+          <div class="kpi"><div class="k" data-i18n="kRevenue">Customers paid</div><div class="v num" data-money="18720">€18,720</div></div>
+          <div class="kpi"><div class="k" data-i18n="kLosses">Lost</div><div class="v num" data-money="1187">€1,187</div></div>
+          <div class="kpi"><div class="k" data-i18n="kSalaries">Wages</div><div class="v num" data-money="9100">€9,100</div></div>
+        </div>
+        <div class="loss-list">
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss1">Customers never answered</span><span class="num" data-money="612">€612</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:100%"></i></div>
+          </div>
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss2">Jobs at a loss</span><span class="num" data-money="347">€347</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:57%"></i></div>
+          </div>
+          <div class="loss-row">
+            <div class="lr-top"><span data-i18n="loss3">Empty hours</span><span class="num" data-money="228">€228</span></div>
+            <div class="meter" aria-hidden="true"><i style="width:37%"></i></div>
+          </div>
+        </div>
+        <div class="ai-card">
+          <div class="ai-t">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span data-i18n="aiRecT">Do this first</span>
+          </div>
+          <span data-i18n="aiRecP">Reply to the two customers who have been waiting since yesterday. Then look at the 6 jobs losing money. Those prices look overdue for a rise.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Manager -->
+    <div class="screen-row flip">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleManager">Office manager</span>
+        <h3 data-i18n="managerH">Enquiries don't get lost in WhatsApp</h3>
+        <p data-i18n="managerP">From the website, by email, by phone, they all land in one list. If an enquiry sits unanswered, you see it straight away, not after the customer has gone elsewhere.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT1">You can see who's waiting and for how long</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT2">The reply is drafted for you. You press send</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="managerT3">Who's on jobs today, who's free, who called in sick</span></li>
+        </ul>
+      </div>
+      <div class="mock reveal">
+        <div class="mock-head">
+          <div><div class="title" data-i18n="mTitle">New enquiries</div><div class="sub" data-i18n="mSub">3 came in today</div></div>
+          <span class="badge badge-warn" data-i18n="mBadge">1 unanswered</span>
+        </div>
+        <div class="list-rows">
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE1">Office in Old Riga, twice a week</div><div class="meta" data-i18n="mE1m">12 minutes ago, from the website</div></div>
+            <span class="badge badge-ok" data-i18n="stNew">new</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE2">Flat in Āgenskalns after renovation</div><div class="meta" data-i18n="mE2m">waiting for a reply for 2 hours</div></div>
+            <span class="badge badge-warn" data-i18n="stWaiting">reply needed</span>
+          </div>
+          <div class="row-card">
+            <div><div class="main" data-i18n="mE3">House in Jūrmala, deep clean</div><div class="meta" data-i18n="mE3m">replied, waiting to hear on the price</div></div>
+            <span class="badge badge-ok" data-i18n="stReplied">replied</span>
+          </div>
+        </div>
+        <div class="mock-subhead" data-i18n="mToday">Today's jobs</div>
+        <div class="list-rows">
+          <div class="row-card sched">
+            <span class="time num">09:00</span><span class="avatar" aria-hidden="true">A</span>
+            <div><div class="main">Anna</div><div class="meta" data-i18n="mJ1">Office, Brīvības iela</div></div>
+          </div>
+          <div class="row-card sched">
+            <span class="time num">11:30</span><span class="avatar b" aria-hidden="true">M</span>
+            <div><div class="main">Māris</div><div class="meta" data-i18n="mJ2">Flat, Tērbatas iela</div></div>
+          </div>
+          <div class="row-card sched">
+            <span class="time num">14:00</span><span class="avatar c" aria-hidden="true">A+L</span>
+            <div><div class="main">Anna + Līga</div><div class="meta" data-i18n="mJ3">House in Mārupe, two of them</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Employee -->
+    <div class="screen-row">
+      <div class="screen-text reveal">
+        <span class="role-tag" data-i18n="roleEmployee">Cleaner</span>
+        <h3 data-i18n="employeeH">Anna doesn't have to hunt for the address in a chat</h3>
+        <p data-i18n="employeeP">She opens her phone in the morning: where to go, what time, where the keys are and what to do. That's it. She doesn't see anyone's wages or your profit.</p>
+        <ul class="ticks">
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT1">Address, time and what to clean, on one screen</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT2">Tick off what's done and send a photo</span></li>
+          <li><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="employeeT3">No chemicals, or the door is locked? One tap and you know straight away</span></li>
+        </ul>
+      </div>
+      <div class="mock phone reveal">
+        <div class="phone-screen">
+          <div class="hello" data-i18n="eHello">Morning, Anna</div>
+          <div class="today" data-i18n="eToday">You have 3 jobs today</div>
+          <div class="job">
+            <div class="when"><span class="t num">09:00–11:00</span><span class="badge badge-ok" data-i18n="stWorking">already there</span></div>
+            <div class="what" data-i18n="eJob1">Office, regular clean</div>
+            <div class="where" data-i18n="eJob1w">Brīvības iela 21. Keys are with security</div>
+            <ul class="checklist">
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC1">Kitchen</span></li>
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC2">Toilets</span></li>
+              <li class="done"><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC3">Rubbish taken out</span></li>
+              <li><span class="box" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span data-i18n="eC4">Floors to mop</span></li>
+            </ul>
+            <div class="job-actions" aria-hidden="true">
+              <span data-i18n="ePhoto">Send a photo</span>
+              <span class="alt" data-i18n="eProblem">Something's wrong</span>
+            </div>
+          </div>
+          <div class="job" style="margin-bottom:0">
+            <div class="when"><span class="t num">14:00–16:30</span><span class="badge badge-warn" data-i18n="stPlanned">after lunch</span></div>
+            <div class="what" data-i18n="eJob2">House, deep clean</div>
+            <div class="where" data-i18n="eJob2w">Mārupe, with Līga</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GUARDIAN ================= -->
+<section id="guardian-en">
+  <div class="wrap">
+    <div class="guardian-panel reveal">
+      <div class="guardian-grid">
+        <div>
+          <h2 data-i18n="gH">You can just ask: “Where did the money go?”</h2>
+          <p class="g-sub" data-i18n="gSub">Guardian looks at your jobs, invoices, wages and enquiries and answers in plain words. With the numbers, so you can check.</p>
+          <div class="g-note">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+            <span data-i18n="gNote">The numbers come from your own data, he doesn't make them up. He never writes to customers on his own. You read it first and press send.</span>
+          </div>
+        </div>
+        <div class="chat">
+          <div class="bubble q fade-swap" id="gQuestion-en">
+            <div class="who" data-i18n="gYou">You</div>
+            <span id="gQuestionText-en">Why is there so little left this month?</span>
+          </div>
+          <div class="bubble a fade-swap" id="gAnswer-en">
+            <div class="who">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/></svg>
+              Guardian
+            </div>
+            <span id="gAnswerText-en">It was <strong>€5,114</strong>, now it's <strong>€2,915</strong>. Wages went from <strong>€7,400</strong> to <strong>€9,100</strong>, but customers only paid €320 more. You didn't raise prices, but you started paying people more. Another <strong>€1,187</strong> went on unanswered enquiries, jobs at a loss and empty hours.</span>
+          </div>
+          <div class="chips" role="group" aria-label="Guardian">
+            <button type="button" data-q="0" aria-pressed="true">Why is there so little left this month?</button>
+            <button type="button" data-q="1" aria-pressed="false">Where do we lose the most?</button>
+            <button type="button" data-q="2" aria-pressed="false">Where do we even start?</button>
+            <button type="button" data-q="3" aria-pressed="false">What's running low in the stockroom?</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PILOT ================= -->
+<section id="pilot-en" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="pilotH">I'll take one company in Riga for 30 days</h2>
+      <p data-i18n="pilotSub">Not ten at once. One. So I can actually get my head around your work instead of sending instructions and disappearing. If you see no use in it after a month, we part ways. That's all.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal">
+        <div class="n num">1</div>
+        <h3 data-i18n="step1H">First I'll just show you</h3>
+        <p data-i18n="step1P">15 minutes on your phone, using the example above. No 50-slide presentation. If you don't like it, say so.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n num">2</div>
+        <h3 data-i18n="step2H">Then we set up your work</h3>
+        <p data-i18n="step2P">Your customers, your staff, your schedule. I'll do the setting up. I just need your data and half an hour to check it with you.</p>
+      </article>
+      <article class="step reveal">
+        <div class="n num">3</div>
+        <h3 data-i18n="step3H">You watch your own numbers for a month</h3>
+        <p data-i18n="step3P">Every morning you can see what you earned and where you lost it. After 30 days you decide whether you need this or not.</p>
+      </article>
+    </div>
+    <div class="included reveal" aria-label="Pilot">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc1">Enquiries from email and WhatsApp</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc2">Schedule and who's free</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc3">Tasks on staff phones</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Invoices and stock levels</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc4">The owner's money on one screen</span></span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, who answers your questions</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section id="faq-en" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2 data-i18n="faqH">What people usually ask</h2>
+    </div>
+    <div class="faq reveal">
+      <details>
+        <summary><span data-i18n="faq1Q">Everything of ours is in Excel and WhatsApp. Is that a problem?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq1A">No, it's like that everywhere. We start with enquiries and the schedule, Excel stays for now. Later you decide what else to move over.</p>
+      </details>
+      <details>
+        <summary><span data-i18n="faq2Q">How much of our time will this take?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq2A">Looking at it, 15 minutes. Setting it up is mostly my job. Your cleaners just open their phone in the morning instead of scrolling through a chat.</p>
+      </details>
+      <details>
+        <summary><span data-i18n="faq3Q">And our customers and prices, who sees those?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p data-i18n="faq3A">Only you and your people, everyone with their own access. A member of staff sees their own tasks, not your prices. The data sits on servers in Europe.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FINAL CTA ================= -->
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="final reveal">
+      <h2 data-i18n="finalH">Want to run the numbers on your own figures?</h2>
+      <p data-i18n="finalP">Write me a few words about your company. I'll show you the demo in 15 minutes and you decide from there. I'm not going to hard-sell you. I need a pilot, not a random customer.</p>
+      <a class="btn btn-primary" data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Hi%20Vladimir%2C%0A%0AWe%20run%20a%20company%20in%20Riga%20%28cleaning%20/%20restaurant%20/%20hotel%29%20and%20I%27d%20like%20to%20see%20the%20demo.%0ACompany%3A%0AHow%20many%20staff%20we%20have%3A%0AGood%20time%20for%20a%20call%3A%0A%0AThanks%21">
+        <span data-i18n="ctaDemo2">Write to Vladimir</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
+      </a>
+      <p class="contact-line">
+        <strong data-i18n="contactName">Vladimir</strong> · GuardianOps<br />
+        <a data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Hi%20Vladimir%2C%0A%0AWe%20run%20a%20company%20in%20Riga%20%28cleaning%20/%20restaurant%20/%20hotel%29%20and%20I%27d%20like%20to%20see%20the%20demo.%0ACompany%3A%0AHow%20many%20staff%20we%20have%3A%0AGood%20time%20for%20a%20call%3A%0A%0AThanks%21">guardianops.lv@gmail.com</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-in">
+    <span>GuardianOps · <span data-i18n="footerCity">Riga</span></span>
+    <span data-i18n="footerNote">The numbers on this page are an example. We'll do the real ones on your data.</span>
+  </div>
+</footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  /* Language switching itself is CSS-only (radio inputs in the header), so it
+     works even where scripts are blocked. This script only adds the Guardian
+     question chips, the ?lang= deep link and the document title. */
+  var DATA = {"lv": {"title": "GuardianOps: kur pazūd nauda — uzkopšana, restorāni, viesnīcas", "qa": [{"q": "Kāpēc šomēnes palika tik maz?", "a": "Bija <strong>5114 €</strong>, palika <strong>2915 €</strong>. Algas pieauga no <strong>7400 €</strong> līdz <strong>9100 €</strong>, bet klienti samaksāja tikai par 320 € vairāk. Cenas jūs necēlāt, bet cilvēkiem maksāt sākāt vairāk. Vēl <strong>1187 €</strong> pazuda pieteikumos bez atbildes, objektos mīnusā un tukšās stundās."}, {"q": "Kur mēs zaudējam visvairāk?", "a": "Pieteikumos. 9 cilvēki nesagaidīja atbildi, tie ir apmēram <strong>612 €</strong>. Tālāk 6 objekti mīnusā — <strong>347 €</strong>, un 14 tukšas apmaksātas stundas — <strong>228 €</strong>. Es sāktu ar pieteikumiem: tur nauda pazūd visātrāk."}, {"q": "Ar ko mums vispār sākt?", "a": "Ar atbildēm klientiem. Pieteikums atnāca — jūs to uzreiz redzat, atbildes melnraksts jau gatavs. Mērķis vienkāršs: atbildēt <strong>15 minūtēs</strong>, nevis rīt no rīta, kad klients jau atradis citus."}, {"q": "Kas mums noliktavā beidzas?", "a": "Grīdas ķīmija — palikušas <strong>2 kannas</strong>, un cimdi M — <strong>viens iepakojums</strong>. Kafijas pietiek, 6 kg. Dvieļu trūkst: pēc uzskaites 40, inventarizācijā saskaitīja 37."}]}, "ru": {"title": "GuardianOps: где теряются деньги — клининг, рестораны, отели", "qa": [{"q": "Почему в этом месяце осталось так мало?", "a": "Было <strong>5 114 €</strong>, стало <strong>2 915 €</strong>. Зарплаты выросли с <strong>7 400 €</strong> до <strong>9 100 €</strong>, а клиенты заплатили всего на 320 € больше. Цены вы не поднимали, а платить людям стали больше. Плюс ещё <strong>1 187 €</strong> потерялось на заявках без ответа, убыточных объектах и пустых часах."}, {"q": "Где мы теряем больше всего?", "a": "На заявках. 9 человек не дождались ответа, это примерно <strong>612 €</strong>. Дальше 6 объектов в минус — <strong>347 €</strong>, и 14 пустых оплаченных часов — <strong>228 €</strong>. Я бы начал с заявок: там деньги теряются быстрее всего."}, {"q": "С чего нам вообще начать?", "a": "С ответов клиентам. Заявка пришла — вы сразу её видите, черновик ответа уже готов. Цель простая: отвечать за <strong>15 минут</strong>, а не завтра утром, когда клиент уже нашёл других."}, {"q": "Что у нас заканчивается на складе?", "a": "Химия для полов — осталось <strong>2 канистры</strong>, и перчатки M — <strong>одна упаковка</strong>. Кофе хватает, 6 кг. А по полотенцам недостача: по учёту 40, при инвентаризации посчитали 37."}]}, "en": {"title": "GuardianOps: where the money goes — cleaning, restaurants, hotels", "qa": [{"q": "Why is there so little left this month?", "a": "It was <strong>€5,114</strong>, now it's <strong>€2,915</strong>. Wages went from <strong>€7,400</strong> to <strong>€9,100</strong>, but customers only paid €320 more. You didn't raise prices, but you started paying people more. Another <strong>€1,187</strong> went on unanswered enquiries, jobs at a loss and empty hours."}, {"q": "Where do we lose the most?", "a": "On enquiries. 9 people never got a reply, that's about <strong>€612</strong>. Then 6 jobs at a loss, <strong>€347</strong>, and 14 empty paid hours, <strong>€228</strong>. I'd start with the enquiries. That's where money disappears fastest."}, {"q": "Where do we even start?", "a": "With answering customers. An enquiry comes in, you see it at once, and a draft reply is already there. The aim is simple: reply in <strong>15 minutes</strong>, not tomorrow morning when the customer has found someone else."}, {"q": "What's running low in the stockroom?", "a": "Floor chemical, <strong>2 canisters</strong> left, and size M gloves, <strong>one pack</strong>. Coffee is fine, 6 kg. Towels are short: 40 on the books, 37 counted at the stocktake."}]}};
+
+  function applyLang(lang){
+    if (!DATA[lang]) lang = "lv";
+    var radio = document.getElementById("lang-" + lang);
+    if (radio) radio.checked = true;
+    var blocks = document.querySelectorAll(".lang-block");
+    for (var i = 0; i < blocks.length; i++) {
+      blocks[i].style.display =
+        blocks[i].getAttribute("data-block") === lang ? "block" : "none";
+    }
+    document.documentElement.lang = lang;
+    document.title = DATA[lang].title;
+  }
+
+  var radios = document.querySelectorAll('.lang input[name="guardianops-lang"]');
+  for (var r = 0; r < radios.length; r++) {
+    radios[r].addEventListener("change", function(){ applyLang(this.value); });
+  }
+
+  /* Guardian question chips, scoped to their language block. */
+  var chipButtons = document.querySelectorAll(".chips button");
+  for (var c = 0; c < chipButtons.length; c++) {
+    chipButtons[c].addEventListener("click", function(){
+      var block = this.closest(".lang-block");
+      if (!block) return;
+      var lang = block.getAttribute("data-block");
+      var idx = parseInt(this.getAttribute("data-q"), 10);
+      var qa = DATA[lang].qa[idx];
+      var qBubble = block.querySelector(".bubble.q");
+      var aBubble = block.querySelector(".bubble.a");
+      var chips = block.querySelectorAll(".chips button");
+      for (var i = 0; i < chips.length; i++) {
+        chips[i].setAttribute("aria-pressed", i === idx ? "true" : "false");
+      }
+      qBubble.classList.add("swap");
+      aBubble.classList.add("swap");
+      setTimeout(function(){
+        block.querySelector('[id^="gQuestionText"]').textContent = qa.q;
+        block.querySelector('[id^="gAnswerText"]').innerHTML = qa.a;
+        qBubble.classList.remove("swap");
+        aBubble.classList.remove("swap");
+      }, 180);
+    });
+  }
+
+  /* ?lang=ru / ?lang=en lets the email link open in the recipient's language. */
+  var initial = "lv";
+  try {
+    var param = new URLSearchParams(window.location.search).get("lang");
+    if (param && DATA[param]) initial = param;
+  } catch (e) {}
+  applyLang(initial);
+
+  /* Gentle reveal; content stays visible without JS or with reduced motion. */
+  if ("IntersectionObserver" in window &&
+      !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+  } else {
+    document.querySelectorAll(".reveal").forEach(function(el){ el.classList.add("in"); });
+  }
+})();
+</script>
+</body>
+</html>
