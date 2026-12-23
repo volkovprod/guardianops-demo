@@ -560,6 +560,127 @@
     header,.cta-row,.chips{display:none}
     body{background:#fff}
   }
+
+  /* ---------- site navigation ---------- */
+  .header-in{flex-wrap:wrap}
+  .main-nav{display:none;align-items:center;gap:2px;order:3;width:100%;padding-bottom:8px;flex-wrap:wrap}
+  body:has(#lang-lv:checked) .main-nav[data-nav="lv"],
+  body:has(#lang-ru:checked) .main-nav[data-nav="ru"],
+  body:has(#lang-en:checked) .main-nav[data-nav="en"]{display:flex}
+  .main-nav a{
+    color:var(--hero-muted);text-decoration:none;font-weight:700;font-size:14.5px;
+    padding:9px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;
+  }
+  .main-nav a:hover{color:var(--hero-ink);background:rgba(255,255,255,.07)}
+  .main-nav a.nav-cta{background:#d9a441;color:#1d1607;margin-left:6px;padding:9px 16px}
+  .main-nav a.nav-cta:hover{background:#c79334;color:#1d1607}
+  @media (min-width:1080px){
+    .main-nav{order:2;width:auto;padding-bottom:0;flex-wrap:nowrap}
+    .lang{order:3}
+    .main-nav a{padding:9px 10px;font-size:14px}
+  }
+  @media (max-width:1079px){
+    .main-nav a{font-size:13.5px;padding:7px 9px;min-height:36px}
+    .main-nav a.nav-cta{padding:7px 13px;margin-left:2px}
+  }
+  section{scroll-margin-top:176px}
+  @media (min-width:1080px){section{scroll-margin-top:84px}}
+
+  /* ---------- features / modules ---------- */
+  .features{display:grid;gap:16px}
+  @media (min-width:700px){.features{grid-template-columns:repeat(2,1fr)}}
+  @media (min-width:1020px){.features{grid-template-columns:repeat(3,1fr)}}
+  .feature{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
+    border-top:4px solid var(--mod,var(--accent));
+  }
+  .feature--green{--mod:#1e7d4f;--mod-soft:#e3f0e8}
+  .feature--blue{--mod:#1d5fae;--mod-soft:#e4edf8}
+  .feature--red{--mod:#a62b3a;--mod-soft:#f8e7e9}
+  .feature--gold{--mod:#b07d1e;--mod-soft:#f7ecd4}
+  .feature--graphite{--mod:#2b3a55;--mod-soft:#e7ebf1}
+  @media (prefers-color-scheme: dark){
+    .feature--green{--mod:#4cc38a;--mod-soft:#14301f}
+    .feature--blue{--mod:#6aa6e8;--mod-soft:#16283f}
+    .feature--red{--mod:#e88a8a;--mod-soft:#38191d}
+    .feature--gold{--mod:#e3b45c;--mod-soft:#33270f}
+    .feature--graphite{--mod:#93a9c9;--mod-soft:#1e2a3d}
+  }
+  .feature-ico{
+    width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
+    background:var(--mod-soft);color:var(--mod);margin-bottom:15px;
+  }
+  .feature h3{font-size:19px;font-weight:800}
+  .feature>p{color:var(--muted);font-size:15px;margin-top:9px;flex:1}
+  .feature ul{list-style:none;margin:16px 0 0;padding:15px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
+  .feature li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:600}
+  .feature li svg{flex:none;margin-top:2px;color:var(--mod)}
+
+  /* ---------- pricing / pilot honesty ---------- */
+  .pricing{
+    margin-top:26px;background:var(--hero-bg);color:var(--hero-ink);
+    border-radius:18px;padding:28px 24px;
+    background-image:radial-gradient(520px 280px at 92% -20%,rgba(217,164,65,.35),transparent 62%);
+  }
+  @media (min-width:820px){.pricing{padding:38px 40px}}
+  .pricing h3{font-size:clamp(22px,3.6vw,29px);font-weight:800}
+  .pricing>p{color:var(--hero-muted);margin-top:10px;max-width:44em;font-size:16px}
+  .pricing-grid{display:grid;gap:14px;margin-top:24px}
+  @media (min-width:760px){.pricing-grid{grid-template-columns:1fr 1fr}}
+  .price-card{
+    background:rgba(255,255,255,.06);border:1px solid var(--hero-line);
+    border-radius:14px;padding:22px;
+  }
+  .price-card .pc-k{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#e3b45c}
+  .price-card .pc-v{font-size:30px;font-weight:800;letter-spacing:-.02em;margin-top:7px;line-height:1.15}
+  .price-card p{color:var(--hero-muted);font-size:15px;margin-top:9px}
+
+  /* ---------- demo request form ---------- */
+  .demo-form-card{
+    margin-top:18px;background:var(--surface);border:1px solid var(--line);
+    border-radius:18px;box-shadow:var(--shadow-sm);padding:28px 24px;
+    display:grid;gap:26px;
+  }
+  @media (min-width:900px){.demo-form-card{grid-template-columns:.85fr 1.15fr;gap:48px;padding:40px}}
+  .demo-form-card h3{font-size:clamp(22px,3.4vw,28px);font-weight:800}
+  .demo-form-card .df-sub{color:var(--muted);margin-top:10px;font-size:15.5px}
+  .df-direct{margin-top:20px;font-size:15px;color:var(--muted)}
+  .df-direct a{color:var(--accent-strong);font-weight:800;text-decoration:none}
+  @media (prefers-color-scheme: dark){.df-direct a{color:var(--accent)}}
+  .demo-form{display:grid;gap:14px}
+  .form-row{display:grid;gap:14px}
+  @media (min-width:620px){.form-row{grid-template-columns:1fr 1fr}}
+  .field{display:grid;gap:6px}
+  .field label{font-size:13.5px;font-weight:800}
+  .field input,.field select,.field textarea{
+    font:inherit;font-size:16px;color:var(--ink);background:var(--bg);
+    border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-height:50px;width:100%;
+  }
+  .field textarea{min-height:96px;resize:vertical}
+  .field input:focus,.field select:focus,.field textarea:focus{outline:3px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .demo-form .btn{border:0;width:100%}
+  @media (min-width:620px){.demo-form .btn{width:auto;justify-self:start}}
+  .form-note{font-size:13.5px;color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);background:var(--surface);padding:44px 0 40px}
+  .footer-grid{display:grid;gap:30px}
+  @media (min-width:820px){.footer-grid{grid-template-columns:1.4fr 1fr 1fr}}
+  .footer-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:16px;color:var(--ink)}
+  .footer-tag{margin-top:12px;max-width:30em;font-size:14.5px}
+  .footer h4{margin:0 0 13px;font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+  .footer-links{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+  .footer-links a{color:var(--muted);text-decoration:none;font-weight:600;font-size:15px;padding:5px 0;display:inline-block}
+  .footer-links a:hover{color:var(--ink)}
+  .footer-contact{font-size:15px;display:grid;gap:7px}
+  .footer-contact a{color:var(--accent-strong);font-weight:800;text-decoration:none}
+  @media (prefers-color-scheme: dark){.footer-contact a{color:var(--accent)}}
+  .footer-bottom{
+    margin-top:34px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between;font-size:13.5px;
+  }
+  @media print{.main-nav,.demo-form-card{display:none!important}}
 </style>
 </head>
 <body>
@@ -572,6 +693,9 @@
       </span>
       <span>GuardianOps</span>
     </div>
+    <nav class="main-nav" data-nav="lv" aria-label="GuardianOps"><a href="#niches-lv">Nozares</a><a href="#how-lv">Kā strādā</a><a href="#features-lv">Iespējas</a><a href="#pilot-lv">Pilots un cena</a><a href="#faq-lv">Jautājumi</a><a class="nav-cta" href="#contact-lv">Pieprasīt demo</a></nav>
+    <nav class="main-nav" data-nav="ru" aria-label="GuardianOps"><a href="#niches-ru">Отрасли</a><a href="#how-ru">Как работает</a><a href="#features-ru">Возможности</a><a href="#pilot-ru">Пилот и цена</a><a href="#faq-ru">Вопросы</a><a class="nav-cta" href="#contact-ru">Запросить демо</a></nav>
+    <nav class="main-nav" data-nav="en" aria-label="GuardianOps"><a href="#niches-en">Industries</a><a href="#how-en">How it works</a><a href="#features-en">Features</a><a href="#pilot-en">Pilot &amp; pricing</a><a href="#faq-en">Questions</a><a class="nav-cta" href="#contact-en">Request a demo</a></nav>
     <nav class="lang" aria-label="Language / Valoda / Язык">
       <span class="lang-opt"><input type="radio" name="guardianops-lang" id="lang-lv" value="lv" checked /><label for="lang-lv">LV</label></span>
       <span class="lang-opt"><input type="radio" name="guardianops-lang" id="lang-ru" value="ru" /><label for="lang-ru">RU</label></span>
@@ -769,6 +893,21 @@
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features-lv">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Iespējas: seši moduļi, viena sistēma</h2><p>Nav jāpērk sešas programmas un vakaros tās jāsavieno Excel. Pieteikumi, cilvēki, pavadzīmes, noliktava un īpašnieka nauda dzīvo vienā vietā — un Guardian to visu redz kopumā.</p></div>
+    <div class="features">
+      <article class="feature feature--green reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div><h3>Pieteikumi</h3><p>Klients vakarā uzrakstīja WhatsApp, piezvanīja vai atstāja pieteikumu mājaslapā — viss krīt vienā sarakstā. Redzams, kurš gaida atbildi un cik ilgi jau gaida.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbilde minūtēs, nevis nākamajā rītā</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbildes melnraksts gatavs, sūtāt jūs</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Neviens pieteikums nenoslīkst sarakstē</span></li></ul></article>
+      <article class="feature feature--blue reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Grafiks un darbinieki</h3><p>Kurš šodien ir objektos, kurš brīvs, kurš saslimis. Aizvietotājs atrodas bez zvanīšanas visiem pēc kārtas, bet darbinieks savus uzdevumus redz telefonā.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grafiks pa cilvēkiem un objektiem</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Uzdevumi, adreses un foto telefonā</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tukšās apmaksātās stundas redzamas uzreiz</span></li></ul></article>
+      <article class="feature feature--red reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>Pavadzīmes</h3><p>Piegādātājs atveda preci — ievadījāt pavadzīmi, atlikumi atjaunojās paši. Mape ar papīriem vairs nav vajadzīga, un vakarā nekas nav jāpārraksta.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Piegādātāju pavadzīmes vienā vietā</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Piegādātāju cenas redzamas vēsturē</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Izdevumi uzreiz nonāk īpašnieka naudā</span></li></ul></article>
+      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Noliktava un inventarizācija</h3><p>Ķīmija, produkti, alkohols, veļa, dvieļi. Redzams, kas beidzas, pirms tas beidzies pavisam. Inventarizācijā saskaitījāt — starpība redzama uzreiz.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atlikumi un brīdinājumi «beidzas»</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Norakstīšana: sabojāts, sasists, pazudis</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Iztrūkums redzams pa pozīcijām, nevis mēneša beigās</span></li></ul></article>
+      <article class="feature feature--graphite reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Īpašnieka nauda</h3><p>Cik ienāca, cik aizgāja algās, degvielā un precē, un kuri objekti, maiņas vai pozīcijas velk uz leju. Nevis tabula ar 40 lapām — viens ekrāns.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Peļņa 30 dienās un kas mainījies</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Katrs mīnuss atsevišķi: kur un kāpēc</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Objekti un maiņas, kas strādā mīnusā</span></li></ul></article>
+      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Var pajautāt tieši: «Kur mēs zaudējam visvairāk?» Guardian paskatīsies jūsu pieteikumus, pavadzīmes un algas un atbildēs parastos vārdos, ar skaitļiem.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbildes no jūsu datiem, nevis izdomātas</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Padoms, ar ko sākt, nevis 20 punktu saraksts</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Klientiem pats neraksta: sūtāt jūs</span></li></ul></article>
+      </div>
   </div>
 </section>
 
@@ -1080,6 +1219,13 @@
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc4">Īpašnieka nauda vienā ekrānā</span></span>
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, kurš atbild uz jautājumiem</span></span>
     </div>
+    <div class="pricing reveal">
+      <h3>Cik tas maksā?</h3><p>Teikšu godīgi: gatava tarifa «visiem» man pagaidām nav, un izdomāt cenu mājaslapā netaisos. Vispirms parādīšu demo, paskatīšos jūsu uzņēmuma lielumu un to, ko tieši pieslēdzam — un nosaukšu konkrētu summu pirms starta, nevis pēc.</p>
+      <div class="pricing-grid">
+        <div class="price-card"><div class="pc-k">Pilots</div><div class="pc-v">30 dienas</div><p>Viens uzņēmums, jūsu klienti, darbinieki un grafiks. Iestatu es. Mēnesi skatāties savus skaitļus un izlemjat paši.</p></div>
+        <div class="price-card"><div class="pc-k">Cena</div><div class="pc-v">Pēc demo</div><p>Atkarīga no darbinieku skaita un pieslēgtajiem moduļiem. Summu nosaukšu uzreiz pēc demo, pārsteigumu pēc tam nebūs.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1102,12 +1248,16 @@
         <summary><span data-i18n="faq3Q">Un mūsu klientus un cenas — kurš tos redzēs?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <p data-i18n="faq3A">Tikai jūs un jūsu cilvēki, katram sava pieeja. Darbinieks redz savus uzdevumus, nevis jūsu cenas. Dati stāv uz serveriem Eiropā.</p>
       </details>
+      <details>
+        <summary><span>Cik maksā pilots un kas būs pēc 30 dienām?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Cenu nosaukšu pēc demo, kad redzēšu uzņēmuma lielumu un to, ko pieslēdzam, — pirms starta, nevis pēc. Pēc 30 dienām paši izlemsiet: turpināt ar abonementu vai šķirties. Nekādu automātisku norakstīšanu un līgumu uz gadu.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ================= FINAL CTA ================= -->
-<section style="padding-top:0">
+<!-- ================= CONTACT ================= -->
+<section id="contact-lv" style="padding-top:0">
   <div class="wrap">
     <div class="final reveal">
       <h2 data-i18n="finalH">Gribat, saskaitīsim uz jūsu skaitļiem?</h2>
@@ -1121,13 +1271,53 @@
         <a data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Sveiki%2C%20Vladimir%21%0A%0AMums%20ir%20uz%C5%86%C4%93mums%20R%C4%ABg%C4%81%20%28uzkop%C5%A1ana%20/%20restor%C4%81ns%20/%20viesn%C4%ABca%29%2C%20gribu%20paskat%C4%ABties%20demo.%0AUz%C5%86%C4%93mums%3A%0ACik%20mums%20ir%20darbinieku%3A%0AKad%20%C4%93rti%20sazvan%C4%ABties%3A%0A%0APaldies%21">guardianops.lv@gmail.com</a>
       </p>
     </div>
+    <div class="demo-form-card reveal">
+      <div>
+        <h3>Pieprasīt demo</h3>
+        <p class="df-sub">Pāris vārdu par jūsu uzņēmumu — un atbildēšu pats, nevis pārdošanas nodaļa. Parādīšu sistēmu jūsu telefonā 15 minūtēs, tālāk izlemsiet jūs.</p>
+        <p class="df-direct">Vai vienkārši uzrakstiet man tieši:<br /><a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a><br />GuardianOps · Rīga</p>
+      </div>
+      <form class="demo-form" data-subject="GuardianOps demo" data-greet="Sveiki, Vladimir! Gribu paskatīties GuardianOps demo." data-labels="Vārds|Uzņēmums|Nozare|Darbinieku|Kas sāp">
+        <div class="form-row">
+          <div class="field"><label for="df-name-lv">Jūsu vārds</label><input id="df-name-lv" name="name" type="text" autocomplete="name" /></div>
+          <div class="field"><label for="df-company-lv">Uzņēmums</label><input id="df-company-lv" name="company" type="text" autocomplete="organization" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="df-industry-lv">Ar ko uzņēmums nodarbojas</label><select id="df-industry-lv" name="industry"><option>Uzkopšana</option><option>Restorāns / kafejnīca</option><option>Viesnīca / viesu nams</option><option>Cits</option></select></div>
+          <div class="field"><label for="df-staff-lv">Cik ir darbinieku</label><input id="df-staff-lv" name="staff" type="text" inputmode="numeric" placeholder="Piemēram, 12" /></div>
+        </div>
+        <div class="field"><label for="df-msg-lv">Kas pašlaik sāp visvairāk?</label><textarea id="df-msg-lv" name="message" placeholder="Pieteikumi pazūd WhatsApp, pavadzīmes mapē, nav skaidrs, kur paliek nauda…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Nosūtīt pieprasījumu<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        <p class="form-note">Poga atvērs jūsu e-pastu ar gatavu vēstuli uz guardianops.lv@gmail.com — atliks nospiest «nosūtīt».</p>
+      </form>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap footer-in">
-    <span>GuardianOps · <span data-i18n="footerCity">Rīga</span></span>
-    <span data-i18n="footerNote">Skaitļi lapā ir piemērs. Īstos saskaitīsim jau uz jūsu datiem.</span>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span>GuardianOps</span></div>
+        <p class="footer-tag">Pieteikumi, grafiks, pavadzīmes, noliktava un īpašnieka nauda — vienā vietā. Uzkopšanai, restorāniem un viesnīcām Rīgā.</p>
+      </div>
+      <nav aria-label="Sadaļas">
+        <h4>Sadaļas</h4>
+        <ul class="footer-links"><li><a href="#niches-lv">Nozares</a></li><li><a href="#how-lv">Kā strādā</a></li><li><a href="#features-lv">Iespējas</a></li><li><a href="#pilot-lv">Pilots un cena</a></li><li><a href="#faq-lv">Jautājumi</a></li><li><a href="#contact-lv">Pieprasīt demo</a></li></ul>
+      </nav>
+      <div>
+        <h4>Kontakts</h4>
+        <div class="footer-contact">
+          <span>Vladimirs, dibinātājs</span>
+          <a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a>
+          <span>Rīga, Latvija</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GuardianOps</span>
+      <span>Skaitļi lapā ir piemērs. Īstos saskaitīsim jau uz jūsu datiem.</span>
+    </div>
   </div>
 </footer>
 </div>
@@ -1321,6 +1511,21 @@
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features-ru">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Возможности: шесть модулей, одна система</h2><p>Не надо покупать шесть программ и сводить их в Excel по вечерам. Заявки, люди, накладные, склад и деньги владельца живут в одном месте — и Guardian смотрит на всё это целиком.</p></div>
+    <div class="features">
+      <article class="feature feature--green reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div><h3>Заявки</h3><p>Клиент написал в WhatsApp вечером, позвонил, оставил заявку на сайте — всё падает в один список. Видно, кто ждёт ответа и сколько уже ждёт.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ответ за минуты, а не на следующее утро</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Черновик ответа готов, отправляете вы</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ни одна заявка не тонет в переписке</span></li></ul></article>
+      <article class="feature feature--blue reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>График и сотрудники</h3><p>Кто сегодня на объектах, кто свободен, кто заболел. Замена находится без обзвона всех по списку, а сотрудник видит свои задания в телефоне.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>График по людям и объектам</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Задания, адреса и фотоотчёты в телефоне</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Пустые оплаченные часы видны сразу</span></li></ul></article>
+      <article class="feature feature--red reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>Накладные</h3><p>Поставщик привёз товар — ввели накладную, остатки обновились сами. Папка с бумагами больше не нужна, и вечером ничего переписывать не надо.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Накладные поставщиков в одном месте</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Цены поставщиков видно по истории</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Расходы сразу попадают в деньги владельца</span></li></ul></article>
+      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Склад и инвентаризация</h3><p>Химия, продукты, алкоголь, бельё, полотенца. Видно, что заканчивается, до того как закончилось. Посчитали при инвентаризации — разница видна сразу.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Остатки и предупреждения «заканчивается»</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Списания: испорчено, разбито, пропало</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Недостача видна по позиции, а не в конце месяца</span></li></ul></article>
+      <article class="feature feature--graphite reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Деньги владельца</h3><p>Сколько пришло, сколько ушло на зарплаты, топливо и товар, и какие объекты, смены или позиции тянут вниз. Не таблица на 40 листов — один экран.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Прибыль за 30 дней и что изменилось</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Каждый минус отдельно: где и почему</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Объекты и смены, которые работают в убыток</span></li></ul></article>
+      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Можно спросить прямо: «Где мы теряем больше всего?» Guardian посмотрит ваши заявки, накладные и зарплаты и ответит обычными словами, с цифрами.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ответы по вашим данным, а не выдуманные</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Совет, с чего начать, а не список из 20 пунктов</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Клиентам сам не пишет: отправляете вы</span></li></ul></article>
+      </div>
   </div>
 </section>
 
@@ -1632,6 +1837,13 @@
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc4">Деньги владельца на одном экране</span></span>
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, который отвечает на вопросы</span></span>
     </div>
+    <div class="pricing reveal">
+      <h3>Сколько это стоит?</h3><p>Скажу честно: готового тарифа «для всех» у меня пока нет, и выдумывать цену на сайте я не буду. Сначала покажу демо, посмотрю размер вашей компании и что именно подключаем — и назову конкретную сумму до старта, а не после.</p>
+      <div class="pricing-grid">
+        <div class="price-card"><div class="pc-k">Пилот</div><div class="pc-v">30 дней</div><p>Одна компания, ваши клиенты, сотрудники и график. Настраиваю я. За месяц смотрите свои цифры и решаете сами.</p></div>
+        <div class="price-card"><div class="pc-k">Цена</div><div class="pc-v">После демо</div><p>Зависит от числа сотрудников и подключённых модулей. Сумму назову сразу после демо, сюрпризов потом не будет.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1654,12 +1866,16 @@
         <summary><span data-i18n="faq3Q">А наши клиенты и цены — кто их увидит?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <p data-i18n="faq3A">Только вы и ваши люди, у каждого свой доступ. Сотрудник видит свои задания, а не ваши цены. Данные лежат на серверах в Европе.</p>
       </details>
+      <details>
+        <summary><span>Сколько стоит пилот и что будет после 30 дней?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>Цену назову после демо, когда увижу размер компании и что подключаем, — до старта, а не после. Через 30 дней сами решите: продолжать по подписке или разойтись. Никаких автоматических списаний и договоров на год.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ================= FINAL CTA ================= -->
-<section style="padding-top:0">
+<!-- ================= CONTACT ================= -->
+<section id="contact-ru" style="padding-top:0">
   <div class="wrap">
     <div class="final reveal">
       <h2 data-i18n="finalH">Хотите, посчитаем на ваших цифрах?</h2>
@@ -1673,13 +1889,53 @@
         <a data-mailto href="mailto:guardianops.lv@gmail.com?subject=%D0%94%D0%B5%D0%BC%D0%BE%20GuardianOps&body=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5%2C%20%D0%92%D0%BB%D0%B0%D0%B4%D0%B8%D0%BC%D0%B8%D1%80%21%0A%0A%D0%A3%20%D0%BD%D0%B0%D1%81%20%D0%BA%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%20%D0%B2%20%D0%A0%D0%B8%D0%B3%D0%B5%20%28%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BD%D0%B3%20/%20%D1%80%D0%B5%D1%81%D1%82%D0%BE%D1%80%D0%B0%D0%BD%20/%20%D0%BE%D1%82%D0%B5%D0%BB%D1%8C%29%2C%20%D1%85%D0%BE%D1%87%D1%83%20%D0%BF%D0%BE%D1%81%D0%BC%D0%BE%D1%82%D1%80%D0%B5%D1%82%D1%8C%20%D0%B4%D0%B5%D0%BC%D0%BE.%0A%D0%9A%D0%BE%D0%BC%D0%BF%D0%B0%D0%BD%D0%B8%D1%8F%3A%0A%D0%A1%D0%BA%D0%BE%D0%BB%D1%8C%D0%BA%D0%BE%20%D1%83%20%D0%BD%D0%B0%D1%81%20%D1%81%D0%BE%D1%82%D1%80%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%3A%0A%D0%9A%D0%BE%D0%B3%D0%B4%D0%B0%20%D1%83%D0%B4%D0%BE%D0%B1%D0%BD%D0%BE%20%D1%81%D0%BE%D0%B7%D0%B2%D0%BE%D0%BD%D0%B8%D1%82%D1%8C%D1%81%D1%8F%3A%0A%0A%D0%A1%D0%BF%D0%B0%D1%81%D0%B8%D0%B1%D0%BE%21">guardianops.lv@gmail.com</a>
       </p>
     </div>
+    <div class="demo-form-card reveal">
+      <div>
+        <h3>Запросить демо</h3>
+        <p class="df-sub">Пара слов о вашей компании — и я отвечу сам, не отдел продаж. Покажу систему на вашем телефоне за 15 минут, дальше решите вы.</p>
+        <p class="df-direct">Или просто напишите мне напрямую:<br /><a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a><br />GuardianOps · Рига</p>
+      </div>
+      <form class="demo-form" data-subject="Демо GuardianOps" data-greet="Здравствуйте, Владимир! Хочу посмотреть демо GuardianOps." data-labels="Имя|Компания|Отрасль|Сотрудников|Что болит">
+        <div class="form-row">
+          <div class="field"><label for="df-name-ru">Ваше имя</label><input id="df-name-ru" name="name" type="text" autocomplete="name" /></div>
+          <div class="field"><label for="df-company-ru">Компания</label><input id="df-company-ru" name="company" type="text" autocomplete="organization" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="df-industry-ru">Чем занимается компания</label><select id="df-industry-ru" name="industry"><option>Клининг</option><option>Ресторан / кафе</option><option>Отель / гостевой дом</option><option>Другое</option></select></div>
+          <div class="field"><label for="df-staff-ru">Сколько сотрудников</label><input id="df-staff-ru" name="staff" type="text" inputmode="numeric" placeholder="Например, 12" /></div>
+        </div>
+        <div class="field"><label for="df-msg-ru">Что сейчас болит больше всего?</label><textarea id="df-msg-ru" name="message" placeholder="Заявки теряются в WhatsApp, накладные в папке, непонятно, куда уходят деньги…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Отправить запрос<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        <p class="form-note">Кнопка откроет вашу почту с готовым письмом на guardianops.lv@gmail.com — останется нажать «отправить».</p>
+      </form>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap footer-in">
-    <span>GuardianOps · <span data-i18n="footerCity">Рига</span></span>
-    <span data-i18n="footerNote">Цифры на странице — пример. Настоящие посчитаем уже на ваших данных.</span>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span>GuardianOps</span></div>
+        <p class="footer-tag">Заявки, график, накладные, склад и деньги владельца — в одном месте. Для клининга, ресторанов и отелей в Риге.</p>
+      </div>
+      <nav aria-label="Разделы">
+        <h4>Разделы</h4>
+        <ul class="footer-links"><li><a href="#niches-ru">Отрасли</a></li><li><a href="#how-ru">Как работает</a></li><li><a href="#features-ru">Возможности</a></li><li><a href="#pilot-ru">Пилот и цена</a></li><li><a href="#faq-ru">Вопросы</a></li><li><a href="#contact-ru">Запросить демо</a></li></ul>
+      </nav>
+      <div>
+        <h4>Контакт</h4>
+        <div class="footer-contact">
+          <span>Владимир, основатель</span>
+          <a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a>
+          <span>Рига, Латвия</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GuardianOps</span>
+      <span>Цифры на странице — пример. Настоящие посчитаем уже на ваших данных.</span>
+    </div>
   </div>
 </footer>
 </div>
@@ -1873,6 +2129,21 @@
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- ================= FEATURES ================= -->
+<section id="features-en">
+  <div class="wrap">
+    <div class="sec-head reveal"><h2>Features: six modules, one system</h2><p>You don't need six programs stitched together in Excel in the evening. Enquiries, people, invoices, stock and the owner's money live in one place, and Guardian looks at all of it together.</p></div>
+    <div class="features">
+      <article class="feature feature--green reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div><h3>Enquiries</h3><p>A customer messaged on WhatsApp in the evening, called, or left a request on your website. It all lands in one list, and you can see who is waiting for a reply and for how long.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A reply in minutes, not next morning</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A draft reply ready, you send it</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No enquiry drowns in a chat thread</span></li></ul></article>
+      <article class="feature feature--blue reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Schedule &amp; staff</h3><p>Who is on jobs today, who is free, who called in sick. Cover is found without phoning everyone in turn, and staff see their tasks on their phone.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Schedule by person and by job</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tasks, addresses and photo reports on the phone</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Empty paid hours show up at once</span></li></ul></article>
+      <article class="feature feature--red reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>Invoices</h3><p>The supplier delivered, you enter the invoice, stock updates itself. No folder of paper, and nothing to copy into a spreadsheet in the evening.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Supplier invoices in one place</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Supplier prices visible over time</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Costs land straight in the owner's money</span></li></ul></article>
+      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Stock &amp; stocktake</h3><p>Chemicals, food, alcohol, linen, towels. You see what is running low before it runs out. Count it at the stocktake and the difference shows at once.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Stock levels with “running low” warnings</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Write-offs: spoiled, broken, missing</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Shortages by item, not at month's end</span></li></ul></article>
+      <article class="feature feature--graphite reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>The owner's money</h3><p>What came in, what went on wages, fuel and goods, and which jobs, shifts or items drag you down. Not a 40-sheet table. One screen.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Profit over 30 days and what changed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every loss on its own: where and why</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Jobs and shifts that run at a loss</span></li></ul></article>
+      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Ask it straight: “Where do we lose the most?” Guardian looks at your enquiries, invoices and wages and answers in plain words, with the numbers.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Answers from your data, not made up</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advice on where to start, not a list of 20</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It never writes to customers: you send it</span></li></ul></article>
+      </div>
   </div>
 </section>
 
@@ -2184,6 +2455,13 @@
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span data-i18n="inc4">The owner's money on one screen</span></span>
       <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Guardian, who answers your questions</span></span>
     </div>
+    <div class="pricing reveal">
+      <h3>What does it cost?</h3><p>Honestly: I don't have a one-size-fits-all price list yet, and I'm not going to invent a price for the website. First I'll show you the demo, look at the size of your company and what we're connecting, and name a concrete figure before we start, not after.</p>
+      <div class="pricing-grid">
+        <div class="price-card"><div class="pc-k">Pilot</div><div class="pc-v">30 days</div><p>One company, your customers, staff and schedule. I do the setting up. You watch your own numbers for a month and decide.</p></div>
+        <div class="price-card"><div class="pc-k">Price</div><div class="pc-v">After the demo</div><p>It depends on how many staff you have and which modules we connect. I'll name the figure right after the demo. No surprises later.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -2206,12 +2484,16 @@
         <summary><span data-i18n="faq3Q">And our customers and prices, who sees those?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <p data-i18n="faq3A">Only you and your people, everyone with their own access. A member of staff sees their own tasks, not your prices. The data sits on servers in Europe.</p>
       </details>
+      <details>
+        <summary><span>What does the pilot cost, and what happens after 30 days?</span><svg class="plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <p>I'll name the price after the demo, once I've seen the size of your company and what we're connecting, before we start, not after. After 30 days you decide: carry on by subscription or part ways. No automatic charges and no year-long contracts.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<!-- ================= FINAL CTA ================= -->
-<section style="padding-top:0">
+<!-- ================= CONTACT ================= -->
+<section id="contact-en" style="padding-top:0">
   <div class="wrap">
     <div class="final reveal">
       <h2 data-i18n="finalH">Want to run the numbers on your own figures?</h2>
@@ -2225,13 +2507,53 @@
         <a data-mailto href="mailto:guardianops.lv@gmail.com?subject=GuardianOps%20demo&body=Hi%20Vladimir%2C%0A%0AWe%20run%20a%20company%20in%20Riga%20%28cleaning%20/%20restaurant%20/%20hotel%29%20and%20I%27d%20like%20to%20see%20the%20demo.%0ACompany%3A%0AHow%20many%20staff%20we%20have%3A%0AGood%20time%20for%20a%20call%3A%0A%0AThanks%21">guardianops.lv@gmail.com</a>
       </p>
     </div>
+    <div class="demo-form-card reveal">
+      <div>
+        <h3>Request a demo</h3>
+        <p class="df-sub">A few words about your company and I'll reply myself, not a sales department. I'll show you the system on your phone in 15 minutes, then you decide.</p>
+        <p class="df-direct">Or just write to me directly:<br /><a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a><br />GuardianOps · Riga</p>
+      </div>
+      <form class="demo-form" data-subject="GuardianOps demo" data-greet="Hi Vladimir, I'd like to see the GuardianOps demo." data-labels="Name|Company|Industry|Staff|What hurts">
+        <div class="form-row">
+          <div class="field"><label for="df-name-en">Your name</label><input id="df-name-en" name="name" type="text" autocomplete="name" /></div>
+          <div class="field"><label for="df-company-en">Company</label><input id="df-company-en" name="company" type="text" autocomplete="organization" /></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="df-industry-en">What does the company do?</label><select id="df-industry-en" name="industry"><option>Cleaning</option><option>Restaurant / café</option><option>Hotel / guest house</option><option>Other</option></select></div>
+          <div class="field"><label for="df-staff-en">How many staff?</label><input id="df-staff-en" name="staff" type="text" inputmode="numeric" placeholder="For example, 12" /></div>
+        </div>
+        <div class="field"><label for="df-msg-en">What hurts most right now?</label><textarea id="df-msg-en" name="message" placeholder="Enquiries get lost in WhatsApp, invoices sit in a folder, no idea where the money goes…"></textarea></div>
+        <button class="btn btn-primary" type="submit">Send the request<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+        <p class="form-note">The button opens your email with a ready-made message to guardianops.lv@gmail.com. You just press send.</p>
+      </form>
+    </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap footer-in">
-    <span>GuardianOps · <span data-i18n="footerCity">Riga</span></span>
-    <span data-i18n="footerNote">The numbers on this page are an example. We'll do the real ones on your data.</span>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span>GuardianOps</span></div>
+        <p class="footer-tag">Enquiries, schedule, invoices, stock and the owner's money in one place. For cleaning companies, restaurants and hotels in Riga.</p>
+      </div>
+      <nav aria-label="Sections">
+        <h4>Sections</h4>
+        <ul class="footer-links"><li><a href="#niches-en">Industries</a></li><li><a href="#how-en">How it works</a></li><li><a href="#features-en">Features</a></li><li><a href="#pilot-en">Pilot &amp; pricing</a></li><li><a href="#faq-en">Questions</a></li><li><a href="#contact-en">Request a demo</a></li></ul>
+      </nav>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-contact">
+          <span>Vladimir, founder</span>
+          <a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a>
+          <span>Riga, Latvia</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 GuardianOps</span>
+      <span>The numbers on this page are an example. We'll do the real ones on your data.</span>
+    </div>
   </div>
 </footer>
 </div>
@@ -2301,6 +2623,28 @@
       demo.classList.remove("play");
       void demo.offsetWidth;
       demo.classList.add("play");
+    });
+  }
+
+
+  /* Demo request form: no server behind this page, so the form composes a
+     ready-made email in the visitor's own mail app instead of faking a send. */
+  var demoForms = document.querySelectorAll(".demo-form");
+  for (var f = 0; f < demoForms.length; f++) {
+    demoForms[f].addEventListener("submit", function(ev){
+      ev.preventDefault();
+      var labels = (this.getAttribute("data-labels") || "").split("|");
+      var fields = ["name", "company", "industry", "staff", "message"];
+      var lines = [this.getAttribute("data-greet") || "", ""];
+      for (var i = 0; i < fields.length; i++) {
+        var el = this.elements[fields[i]];
+        var val = el ? el.value.trim() : "";
+        if (val) lines.push((labels[i] || fields[i]) + ": " + val);
+      }
+      var href = "mailto:guardianops.lv@gmail.com"
+        + "?subject=" + encodeURIComponent(this.getAttribute("data-subject") || "GuardianOps demo")
+        + "&body=" + encodeURIComponent(lines.join("\n"));
+      window.location.href = href;
     });
   }
 
