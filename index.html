@@ -3,60 +3,43 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
 <meta name="description" content="GuardianOps parāda, kur uzņēmums zaudē naudu: pieteikumi bez atbildes, pavadzīmes mapē, atlikumi, kas beidzas. Uzkopšana, restorāni, viesnīcas. Tarifi no €49 mēnesī, pilots Rīgā 30 dienas bez maksas." />
 <link rel="icon" href="data:," />
 <title>GuardianOps: kur pazūd nauda — uzkopšana, restorāni, viesnīcas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
+  /* One brand model, same as the app: dark graphite, warm white,
+     industry colours (green/blue/red) only as accents. */
   :root{
-    color-scheme: light dark;
-    --bg:#f2f3f5;
-    --surface:#ffffff;
-    --surface-2:#eceef1;
-    --ink:#151b24;
-    --muted:#5a6572;
-    --line:#dde1e7;
-    --accent:#2b3a55;
-    --accent-strong:#1c2942;
-    --accent-soft:#e7ebf1;
-    --on-accent:#ffffff;
-    --danger:#c63a2e;
-    --danger-soft:#fbeae7;
-    --warn:#b96a00;
-    --warn-soft:#fdf0dc;
-    --hero-bg:#10151e;
-    --hero-bg-2:#1a2230;
-    --hero-ink:#f4f5f7;
-    --hero-muted:#a8b2c0;
-    --hero-line:rgba(255,255,255,.14);
-    --shadow:0 18px 44px rgba(16,24,40,.13);
-    --shadow-sm:0 6px 20px rgba(16,24,40,.08);
+    color-scheme: dark;
+    --bg:#151B23;
+    --surface:#202833;
+    --surface-2:#2A3442;
+    --ink:#F6F4EF;
+    --muted:#B7C0CC;
+    --line:#323E4E;
+    --accent:#F6F4EF;
+    --accent-strong:#F6F4EF;
+    --accent-soft:#2A3442;
+    --on-accent:#151B23;
+    --danger:#F08A80;
+    --danger-soft:#3A2428;
+    --warn:#F08A80;
+    --warn-soft:#3A2428;
+    --hero-bg:#151B23;
+    --hero-bg-2:#1C242F;
+    --hero-ink:#F6F4EF;
+    --hero-muted:#B7C0CC;
+    --hero-line:rgba(246,244,239,.14);
+    --brand-green:#2F9E6E;
+    --brand-blue:#3976C6;
+    --brand-red:#C94F4F;
+    --shadow:0 18px 44px rgba(0,0,0,.45);
+    --shadow-sm:0 6px 20px rgba(0,0,0,.32);
     --radius:14px;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --bg:#0d1117;
-      --surface:#151c26;
-      --surface-2:#1c2532;
-      --ink:#eef1f5;
-      --muted:#9aa7b5;
-      --line:#26313f;
-      --accent:#93a9c9;
-      --accent-strong:#b3c4dc;
-      --accent-soft:#1e2a3d;
-      --on-accent:#10151e;
-      --danger:#ff8a7a;
-      --danger-soft:#3a1f1c;
-      --warn:#f2b25c;
-      --warn-soft:#382a15;
-      --hero-bg:#0a0e14;
-      --hero-bg-2:#141c28;
-      --shadow:0 18px 44px rgba(0,0,0,.45);
-      --shadow-sm:0 6px 20px rgba(0,0,0,.35);
-    }
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -66,7 +49,7 @@
   }
   body{
     margin:0;
-    font-family:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-family:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
     background:var(--bg);
     color:var(--ink);
     line-height:1.55;
@@ -91,11 +74,18 @@
     border-bottom:1px solid var(--hero-line);
   }
   .header-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:60px;padding-top:6px;padding-bottom:6px}
-  .brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15px;letter-spacing:-.01em;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;min-width:0}
   .brand-mark{
-    flex:none;width:30px;height:30px;border-radius:8px;background:#d9a441;
-    display:grid;place-items:center;color:#1d1607;
+    flex:none;width:30px;height:30px;border-radius:8px;background:#10161F;
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;gap:3px;
   }
+  .brand-mark i{width:4px;height:14px;border-radius:2px}
+  .brand-mark .s-g{background:var(--brand-green)}
+  .brand-mark .s-b{background:var(--brand-blue)}
+  .brand-mark .s-r{background:var(--brand-red)}
+  .brand-name{font-weight:600;color:var(--ink)}
+  .brand-name strong{font-weight:700}
   .brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .lang{position:relative;display:flex;gap:2px;background:rgba(255,255,255,.09);border:1px solid var(--hero-line);border-radius:999px;padding:3px}
   .lang-opt{position:relative;display:flex}
@@ -109,7 +99,7 @@
   .lang input:focus-visible + label{outline:3px solid var(--accent);outline-offset:2px}
   body:has(#lang-lv:checked) .lang label[for="lang-lv"],
   body:has(#lang-ru:checked) .lang label[for="lang-ru"],
-  body:has(#lang-en:checked) .lang label[for="lang-en"]{background:#fff;color:#10151e}
+  body:has(#lang-en:checked) .lang label[for="lang-en"]{background:#F6F4EF;color:#151B23}
   /* Language blocks: switching is pure CSS (radio + :has), so it also works
      where scripts do not run — e.g. an HTML file previewed from email.
      JS, when present, mirrors the same state with inline styles. */
@@ -128,7 +118,7 @@
   /* ---------- hero ---------- */
   .hero{
     background:
-      radial-gradient(720px 420px at 88% -10%,rgba(217,164,65,.22),transparent 62%),
+      radial-gradient(720px 420px at 88% -10%,rgba(57,118,198,.16),transparent 62%),
       repeating-linear-gradient(90deg,rgba(255,255,255,.028) 0 1px,transparent 1px 72px),
       linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 62%);
     color:var(--hero-ink);
@@ -142,9 +132,9 @@
     padding:7px 14px;font-size:13px;font-weight:700;color:var(--hero-ink);
     background:rgba(255,255,255,.06);
   }
-  .pill i{width:8px;height:8px;border-radius:50%;background:#d9a441;flex:none}
+  .pill i{width:26px;height:8px;border-radius:99px;flex:none;background:linear-gradient(90deg,var(--brand-green) 0 33%,var(--brand-blue) 33% 66%,var(--brand-red) 66%)}
   .hero h1{font-size:clamp(32px,6.4vw,54px);font-weight:800;margin:20px 0 16px}
-  .hero h1 em{font-style:normal;color:#e3b45c}
+  .hero h1 em{font-style:normal;color:var(--hero-ink);text-decoration:underline;text-decoration-color:rgba(246,244,239,.45);text-decoration-thickness:3px;text-underline-offset:6px}
   .hero-sub{font-size:clamp(16px,2.4vw,19px);color:var(--hero-muted);max-width:34em}
   .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
   .btn{
@@ -154,13 +144,13 @@
     transition:transform .15s ease,background .15s ease;
   }
   .btn:active{transform:scale(.98)}
-  .btn-primary{background:#d9a441;color:#1d1607}
-  .btn-primary:hover{background:#c79334}
+  .btn-primary{background:#F6F4EF;color:#151B23}
+  .btn-primary:hover{background:#E3DED2}
   .btn-ghost{background:transparent;color:var(--hero-ink);border-color:var(--hero-line)}
   .btn-ghost:hover{background:rgba(255,255,255,.07)}
   .hero-note{margin-top:16px;font-size:14px;color:var(--hero-muted);display:flex;flex-wrap:wrap;gap:6px 18px}
   .hero-note span{display:inline-flex;align-items:center;gap:6px}
-  .hero-note svg{flex:none;color:#e3b45c}
+  .hero-note svg{flex:none;color:#57B98A}
 
   /* hero summary card */
   .hero-card{
@@ -207,15 +197,15 @@
   .niche-img{width:100%;height:auto;flex:none;aspect-ratio:16/10;object-fit:cover;border-radius:12px;margin-bottom:18px;display:block}
   .demo{max-width:880px;margin:0 auto}
   .demo-stage{
-    position:relative;height:548px;overflow:hidden;border-radius:18px;
+    position:relative;height:548px;overflow:hidden;border-radius:18px;border:1px solid var(--line);
     background:
-      radial-gradient(560px 320px at 85% -10%,rgba(217,164,65,.45),transparent 62%),
+      radial-gradient(560px 320px at 85% -10%,rgba(57,118,198,.24),transparent 62%),
       linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 65%);
     color:var(--hero-ink);box-shadow:var(--shadow);
   }
   @media (min-width:900px){.demo-stage{height:512px}}
   .demo-progress{position:absolute;top:0;left:0;right:0;height:4px;background:rgba(255,255,255,.12);z-index:3}
-  .demo-progress i{display:block;height:100%;background:#d9a441;transform:scaleX(0);transform-origin:left}
+  .demo-progress i{display:block;height:100%;background:linear-gradient(90deg,var(--brand-green) 0 33%,var(--brand-blue) 33% 66%,var(--brand-red) 66%);transform:scaleX(0);transform-origin:left}
   .demo.play .demo-progress i{animation:demoProgress 15s linear infinite;animation-delay:var(--shift,0s)}
   @keyframes demoProgress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
   .demo-scene{
@@ -241,7 +231,7 @@
   .msg{background:var(--accent-soft);border-radius:14px 14px 14px 4px;padding:13px 15px;font-weight:600;font-size:15px}
   .msg .meta{color:var(--muted);font-size:12.5px;font-weight:700;margin-top:5px}
   .reply-row{display:flex;align-items:center;gap:10px;margin-top:14px;font-weight:800;font-size:15px}
-  .reply-row .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center}
+  .reply-row .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
   .invoice{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
   .invoice .inv-title{font-weight:800;font-size:15px;padding-bottom:10px;border-bottom:1px dashed var(--line)}
   .inv-line{display:flex;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:14.5px;font-weight:600}
@@ -302,33 +292,27 @@
   /* industry colours: cleaning green, restaurant blue, hotel red */
   .niche{--niche:var(--accent);--niche-soft:var(--accent-soft);border-top:4px solid var(--niche);transition:transform .18s ease,box-shadow .18s ease}
   .niche:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-  .niche--cleaning{--niche:#1e7d4f;--niche-soft:#e3f0e8}
-  .niche--restaurant{--niche:#1d5fae;--niche-soft:#e4edf8}
-  .niche--hotel{--niche:#a62b3a;--niche-soft:#f8e7e9}
-  @media (prefers-color-scheme: dark){
-    .niche--cleaning{--niche:#4cc38a;--niche-soft:#14301f}
-    .niche--restaurant{--niche:#6aa6e8;--niche-soft:#16283f}
-    .niche--hotel{--niche:#e88a8a;--niche-soft:#38191d}
-    .bubble.q,.step .n,.avatar,.reply-row .tick,.checklist li.done .box,.job-actions span{color:#10151e}
-  }
+  .niche--cleaning{--niche:var(--brand-green);--niche-soft:#1B2E26}
+  .niche--restaurant{--niche:var(--brand-blue);--niche-soft:#1C2A3D}
+  .niche--hotel{--niche:var(--brand-red);--niche-soft:#332227}
   .niche-img{border-bottom:3px solid var(--niche)}
   .niche h3{display:flex;align-items:center;gap:10px}
   .niche h3::before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:var(--niche)}
-  .niche .for{color:var(--niche)}
-  .niche-list svg{color:var(--niche)}
+  .niche .for{color:color-mix(in srgb,var(--niche) 55%,#F6F4EF)}
+  .niche-list svg{color:color-mix(in srgb,var(--niche) 55%,#F6F4EF)}
 
   /* live-day ticker under the hero */
-  .ticker{background:#0b0f16;color:#e8ecf1;border-top:1px solid rgba(217,164,65,.45);overflow:hidden}
+  .ticker{background:#10161F;color:var(--ink);border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
   .ticker-track{display:flex;width:max-content;animation:tickerScroll 42s linear infinite}
   .ticker:hover .ticker-track{animation-play-state:paused}
   @keyframes tickerScroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
   .ticker-list{display:flex;align-items:center;list-style:none;margin:0;padding:0}
   .ticker-list li{display:flex;align-items:center;gap:9px;white-space:nowrap;padding:13px 26px 13px 0;font-size:14.5px;font-weight:600}
-  .ticker-list li::after{content:"";width:4px;height:4px;border-radius:50%;background:#4a5568;margin-left:17px}
-  .ticker .t-time{color:#8b96a5;font-weight:700;font-variant-numeric:tabular-nums}
+  .ticker-list li::after{content:"";width:4px;height:4px;border-radius:50%;background:#4A5768;margin-left:17px}
+  .ticker .t-time{color:var(--muted);font-weight:700;font-variant-numeric:tabular-nums}
   .ticker .t-dot{flex:none;width:9px;height:9px;border-radius:50%}
-  .ticker .t-cleaning{background:#4cc38a}.ticker .t-restaurant{background:#6aa6e8}.ticker .t-hotel{background:#e88a8a}
-  .ticker .t-label{color:#e3b45c;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px}
+  .ticker .t-cleaning{background:var(--brand-green)}.ticker .t-restaurant{background:var(--brand-blue)}.ticker .t-hotel{background:var(--brand-red)}
+  .ticker .t-label{color:#F6F4EF;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:12.5px}
   @media (prefers-reduced-motion: reduce){
     .ticker-track{width:auto}
     .ticker-list{flex-wrap:wrap}
@@ -346,7 +330,7 @@
   }
   .niche-ico{
     width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
-    background:var(--accent-soft);color:var(--accent-strong);margin-bottom:14px;
+    background:var(--niche-soft);color:color-mix(in srgb,var(--niche) 55%,#F6F4EF);margin-bottom:14px;
   }
   @media (prefers-color-scheme: dark){.niche-ico{color:var(--accent)}}
   .niche h3{font-size:20px;font-weight:800}
@@ -376,12 +360,12 @@
   .pain .amount{font-size:30px;font-weight:800;letter-spacing:-.02em}
   .pain .amount small{display:block;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:0;margin-top:2px}
   .pain-total{
-    margin-top:16px;background:var(--hero-bg);color:var(--hero-ink);
+    margin-top:16px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
     border-radius:var(--radius);padding:22px 24px;
     display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between;
   }
   .pain-total .t1{font-size:17px;font-weight:700}
-  .pain-total .t1 strong{color:#e3b45c}
+  .pain-total .t1 strong{color:#F6F4EF}
   .pain-total .t2{color:var(--hero-muted);font-size:15px;max-width:30em}
 
   /* screens */
@@ -442,9 +426,9 @@
   .sched{display:flex;align-items:center;gap:14px}
   .avatar{
     flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
-    font-weight:800;font-size:13px;color:#fff;background:var(--accent);
+    font-weight:800;font-size:13px;color:var(--on-accent);background:var(--accent);
   }
-  .avatar.b{background:#2f6fb2}.avatar.c{background:#a62b3a}
+  .avatar.b{background:var(--brand-blue);color:#fff}.avatar.c{background:var(--brand-red);color:#fff}
 
   .phone{
     max-width:340px;border-radius:34px;padding:14px;
@@ -465,17 +449,18 @@
     border:2px solid var(--line);color:transparent;background:var(--surface);
   }
   .checklist li.done{color:var(--muted)}
-  .checklist li.done .box{background:var(--accent);border-color:var(--accent);color:#fff}
+  .checklist li.done .box{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
   .job-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
   .job-actions span{
     text-align:center;font-weight:800;font-size:13.5px;padding:11px 6px;border-radius:11px;
-    background:var(--accent);color:#fff;
+    background:var(--accent);color:var(--on-accent);
   }
   .job-actions span.alt{background:var(--surface-2);color:var(--ink);border:1px solid var(--line)}
 
   /* guardian */
   .guardian-panel{
-    background:linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 65%);
+    background:linear-gradient(160deg,#242E3B,#1A222D 65%);
+    border:1px solid var(--line);
     color:var(--hero-ink);border-radius:18px;padding:28px 22px;
   }
   @media (min-width:820px){.guardian-panel{padding:44px}}
@@ -484,20 +469,20 @@
   .guardian-panel h2{font-size:clamp(26px,4.6vw,36px);font-weight:800}
   .guardian-panel .g-sub{color:var(--hero-muted);margin-top:12px;font-size:16.5px}
   .g-note{display:flex;gap:10px;margin-top:20px;font-size:14.5px;color:var(--hero-muted);align-items:flex-start}
-  .g-note svg{flex:none;color:#e3b45c;margin-top:2px}
+  .g-note svg{flex:none;color:#57B98A;margin-top:2px}
   .chat{display:grid;gap:12px}
   .bubble{border-radius:18px;padding:16px 18px;font-size:15.5px;max-width:92%}
   .bubble.q{
-    justify-self:end;background:var(--accent);color:#fff;font-weight:700;
+    justify-self:end;background:var(--accent);color:var(--on-accent);font-weight:700;
     border-bottom-right-radius:6px;
   }
   .bubble.a{
     justify-self:start;background:rgba(255,255,255,.07);border:1px solid var(--hero-line);
     border-bottom-left-radius:6px;color:var(--hero-ink);
   }
-  .bubble.a strong{color:#e3b45c}
+  .bubble.a strong{color:#F6F4EF}
   .bubble .who{display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--hero-muted);margin-bottom:7px}
-  .bubble.q .who{color:rgba(255,255,255,.75)}
+  .bubble.q .who{color:rgba(21,27,35,.62)}
   .chips{display:flex;flex-wrap:wrap;gap:9px;margin-top:4px}
   .chips button{
     min-height:44px;padding:10px 16px;border-radius:999px;
@@ -506,7 +491,7 @@
     transition:background .15s ease,border-color .15s ease;
   }
   .chips button:hover{background:rgba(255,255,255,.08)}
-  .chips button[aria-pressed="true"]{background:#fff;color:#10151e;border-color:#fff}
+  .chips button[aria-pressed="true"]{background:#F6F4EF;color:#151B23;border-color:#F6F4EF}
   .fade-swap{transition:opacity .18s ease}
   .fade-swap.swap{opacity:0}
 
@@ -515,7 +500,7 @@
   @media (min-width:820px){.steps{grid-template-columns:repeat(3,1fr)}}
   .step{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow-sm)}
   .step .n{
-    width:38px;height:38px;border-radius:50%;background:var(--accent);color:#fff;
+    width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--on-accent);
     display:grid;place-items:center;font-weight:800;font-size:16px;margin-bottom:14px;
   }
   .step h3{font-size:18px;font-weight:800}
@@ -541,8 +526,9 @@
 
   /* final cta */
   .final{
+    border:1px solid var(--line);
     background:
-      radial-gradient(640px 360px at 12% -10%,rgba(217,164,65,.4),transparent 62%),
+      radial-gradient(640px 360px at 12% -10%,rgba(47,158,110,.18),transparent 62%),
       linear-gradient(160deg,var(--hero-bg-2),var(--hero-bg) 65%);
     color:var(--hero-ink);border-radius:18px;padding:38px 24px;text-align:center;
   }
@@ -552,13 +538,13 @@
   .final .btn{margin-top:28px}
   .contact-line{margin-top:20px;font-size:15px;color:var(--hero-muted)}
   .contact-line strong{color:var(--hero-ink)}
-  .contact-line a{color:#e3b45c;font-weight:700;text-decoration:none;padding:6px 2px;display:inline-block}
+  .contact-line a{color:#F6F4EF;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;display:inline-block}
   footer{padding:30px 0 44px;color:var(--muted);font-size:13.5px}
   .footer-in{display:flex;flex-wrap:wrap;gap:8px 26px;justify-content:space-between}
   section{scroll-margin-top:76px}
   @media print{
     header,.cta-row,.chips{display:none}
-    body{background:#fff}
+    body{background:#fff;color:#151B23}
   }
 
   /* ---------- site navigation ---------- */
@@ -572,8 +558,8 @@
     padding:9px 12px;border-radius:8px;min-height:40px;display:inline-flex;align-items:center;
   }
   .main-nav a:hover{color:var(--hero-ink);background:rgba(255,255,255,.07)}
-  .main-nav a.nav-cta{background:#d9a441;color:#1d1607;margin-left:6px;padding:9px 16px}
-  .main-nav a.nav-cta:hover{background:#c79334;color:#1d1607}
+  .main-nav a.nav-cta{background:#F6F4EF;color:#151B23;margin-left:6px;padding:9px 16px}
+  .main-nav a.nav-cta:hover{background:#E3DED2;color:#151B23}
   @media (min-width:1080px){
     .main-nav{order:2;width:auto;padding-bottom:0;flex-wrap:nowrap}
     .lang{order:3}
@@ -595,33 +581,26 @@
     padding:24px;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;
     border-top:4px solid var(--mod,var(--accent));
   }
-  .feature--green{--mod:#1e7d4f;--mod-soft:#e3f0e8}
-  .feature--blue{--mod:#1d5fae;--mod-soft:#e4edf8}
-  .feature--red{--mod:#a62b3a;--mod-soft:#f8e7e9}
-  .feature--gold{--mod:#b07d1e;--mod-soft:#f7ecd4}
-  .feature--graphite{--mod:#2b3a55;--mod-soft:#e7ebf1}
-  @media (prefers-color-scheme: dark){
-    .feature--green{--mod:#4cc38a;--mod-soft:#14301f}
-    .feature--blue{--mod:#6aa6e8;--mod-soft:#16283f}
-    .feature--red{--mod:#e88a8a;--mod-soft:#38191d}
-    .feature--gold{--mod:#e3b45c;--mod-soft:#33270f}
-    .feature--graphite{--mod:#93a9c9;--mod-soft:#1e2a3d}
-  }
+  .feature--green{--mod:var(--brand-green);--mod-soft:#1B2E26}
+  .feature--blue{--mod:var(--brand-blue);--mod-soft:#1C2A3D}
+  .feature--red{--mod:var(--brand-red);--mod-soft:#332227}
+  .feature--neutral{--mod:#C9D2DE;--mod-soft:#2A3442}
+  .feature--graphite{--mod:#8FA3BC;--mod-soft:#232E3C}
   .feature-ico{
     width:46px;height:46px;border-radius:12px;display:grid;place-items:center;
-    background:var(--mod-soft);color:var(--mod);margin-bottom:15px;
+    background:var(--mod-soft);color:color-mix(in srgb,var(--mod) 55%,#F6F4EF);margin-bottom:15px;
   }
   .feature h3{font-size:19px;font-weight:800}
   .feature>p{color:var(--muted);font-size:15px;margin-top:9px;flex:1}
   .feature ul{list-style:none;margin:16px 0 0;padding:15px 0 0;border-top:1px solid var(--line);display:grid;gap:8px}
   .feature li{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;font-weight:600}
-  .feature li svg{flex:none;margin-top:2px;color:var(--mod)}
+  .feature li svg{flex:none;margin-top:2px;color:color-mix(in srgb,var(--mod) 55%,#F6F4EF)}
 
   /* ---------- pricing / pilot honesty ---------- */
   .pricing{
-    margin-top:26px;background:var(--hero-bg);color:var(--hero-ink);
+    margin-top:26px;background:var(--surface);border:1px solid var(--line);color:var(--ink);
     border-radius:18px;padding:28px 24px;
-    background-image:radial-gradient(520px 280px at 92% -20%,rgba(217,164,65,.35),transparent 62%);
+    background-image:radial-gradient(520px 280px at 92% -20%,rgba(201,79,79,.16),transparent 62%);
   }
   @media (min-width:820px){.pricing{padding:38px 40px}}
   .pricing h3{font-size:clamp(22px,3.6vw,29px);font-weight:800}
@@ -629,16 +608,16 @@
   .pricing-grid{display:grid;gap:14px;margin-top:26px;align-items:stretch}
   @media (min-width:900px){.pricing-grid{grid-template-columns:repeat(3,1fr)}}
   .price-card{
-    background:rgba(255,255,255,.06);border:1px solid var(--hero-line);
+    background:rgba(21,27,35,.55);border:1px solid var(--hero-line);
     border-radius:14px;padding:24px;display:flex;flex-direction:column;position:relative;
   }
-  .price-card .pc-k{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#e3b45c}
+  .price-card .pc-k{font-size:13px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
   .price-card .pc-v{font-size:38px;font-weight:800;letter-spacing:-.02em;margin-top:8px;line-height:1.1}
   .price-card .pc-per{font-size:15px;font-weight:700;color:var(--hero-muted);letter-spacing:0}
   .price-card p{color:var(--hero-muted);font-size:15px;margin-top:9px}
   .pc-list{list-style:none;margin:18px 0 22px;padding:16px 0 0;border-top:1px solid var(--hero-line);display:grid;gap:10px;flex:1;align-content:start}
   .pc-list li{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600}
-  .pc-list li::before{content:"✓";flex:none;color:#e3b45c;font-weight:800}
+  .pc-list li::before{content:"✓";flex:none;color:#57B98A;font-weight:800}
   .pc-cta{
     display:inline-flex;align-items:center;justify-content:center;min-height:50px;
     padding:12px 20px;border-radius:10px;font-weight:800;font-size:15.5px;text-decoration:none;
@@ -647,14 +626,14 @@
   }
   .pc-cta:hover{background:rgba(255,255,255,.08)}
   .price-card--featured{
-    background:rgba(217,164,65,.12);border:2px solid #d9a441;
+    background:rgba(246,244,239,.07);border:2px solid #F6F4EF;
     box-shadow:0 18px 44px rgba(0,0,0,.35);
   }
   @media (min-width:900px){.price-card--featured{transform:translateY(-10px)}}
-  .price-card--featured .pc-cta{background:#d9a441;color:#1d1607;border-color:#d9a441}
-  .price-card--featured .pc-cta:hover{background:#c79334}
+  .price-card--featured .pc-cta{background:#F6F4EF;color:#151B23;border-color:#F6F4EF}
+  .price-card--featured .pc-cta:hover{background:#E3DED2}
   .pc-badge{
-    position:absolute;top:-14px;right:18px;background:#d9a441;color:#1d1607;
+    position:absolute;top:-14px;right:18px;background:#F6F4EF;color:#151B23;
     font-size:12.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;
     padding:5px 13px;border-radius:999px;
   }
@@ -664,7 +643,7 @@
   }
   .pricing-note strong{color:var(--hero-ink)}
   .pricing-note span{display:inline-flex;align-items:center;gap:8px}
-  .pricing-note svg{flex:none;color:#e3b45c}
+  .pricing-note svg{flex:none;color:#57B98A}
 
   /* ---------- demo request form ---------- */
   .demo-form-card{
@@ -719,9 +698,9 @@
   <div class="wrap header-in">
     <div class="brand">
       <span class="brand-mark" aria-hidden="true">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg>
+        <i class="s-g"></i><i class="s-b"></i><i class="s-r"></i>
       </span>
-      <span>GuardianOps</span>
+      <span class="brand-name">Guardian<strong>Ops</strong></span>
     </div>
     <nav class="main-nav" data-nav="lv" aria-label="GuardianOps"><a href="#niches-lv">Nozares</a><a href="#how-lv">Kā strādā</a><a href="#features-lv">Iespējas</a><a href="#pilot-lv">Pilots un cena</a><a href="#faq-lv">Jautājumi</a><a class="nav-cta" href="#contact-lv">Pieprasīt demo</a></nav>
     <nav class="main-nav" data-nav="ru" aria-label="GuardianOps"><a href="#niches-ru">Отрасли</a><a href="#how-ru">Как работает</a><a href="#features-ru">Возможности</a><a href="#pilot-ru">Пилот и цена</a><a href="#faq-ru">Вопросы</a><a class="nav-cta" href="#contact-ru">Запросить демо</a></nav>
@@ -934,9 +913,9 @@
       <article class="feature feature--green reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div><h3>Pieteikumi</h3><p>Klients vakarā uzrakstīja WhatsApp, piezvanīja vai atstāja pieteikumu mājaslapā — viss krīt vienā sarakstā. Redzams, kurš gaida atbildi un cik ilgi jau gaida.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbilde minūtēs, nevis nākamajā rītā</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbildes melnraksts gatavs, sūtāt jūs</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Neviens pieteikums nenoslīkst sarakstē</span></li></ul></article>
       <article class="feature feature--blue reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Grafiks un darbinieki</h3><p>Kurš šodien ir objektos, kurš brīvs, kurš saslimis. Aizvietotājs atrodas bez zvanīšanas visiem pēc kārtas, bet darbinieks savus uzdevumus redz telefonā.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Grafiks pa cilvēkiem un objektiem</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Uzdevumi, adreses un foto telefonā</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tukšās apmaksātās stundas redzamas uzreiz</span></li></ul></article>
       <article class="feature feature--red reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>Pavadzīmes</h3><p>Piegādātājs atveda preci — ievadījāt pavadzīmi, atlikumi atjaunojās paši. Mape ar papīriem vairs nav vajadzīga, un vakarā nekas nav jāpārraksta.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Piegādātāju pavadzīmes vienā vietā</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Piegādātāju cenas redzamas vēsturē</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Izdevumi uzreiz nonāk īpašnieka naudā</span></li></ul></article>
-      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Noliktava un inventarizācija</h3><p>Ķīmija, produkti, alkohols, veļa, dvieļi. Redzams, kas beidzas, pirms tas beidzies pavisam. Inventarizācijā saskaitījāt — starpība redzama uzreiz.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atlikumi un brīdinājumi «beidzas»</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Norakstīšana: sabojāts, sasists, pazudis</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Iztrūkums redzams pa pozīcijām, nevis mēneša beigās</span></li></ul></article>
+      <article class="feature feature--neutral reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Noliktava un inventarizācija</h3><p>Ķīmija, produkti, alkohols, veļa, dvieļi. Redzams, kas beidzas, pirms tas beidzies pavisam. Inventarizācijā saskaitījāt — starpība redzama uzreiz.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atlikumi un brīdinājumi «beidzas»</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Norakstīšana: sabojāts, sasists, pazudis</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Iztrūkums redzams pa pozīcijām, nevis mēneša beigās</span></li></ul></article>
       <article class="feature feature--graphite reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Īpašnieka nauda</h3><p>Cik ienāca, cik aizgāja algās, degvielā un precē, un kuri objekti, maiņas vai pozīcijas velk uz leju. Nevis tabula ar 40 lapām — viens ekrāns.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Peļņa 30 dienās un kas mainījies</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Katrs mīnuss atsevišķi: kur un kāpēc</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Objekti un maiņas, kas strādā mīnusā</span></li></ul></article>
-      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Var pajautāt tieši: «Kur mēs zaudējam visvairāk?» Guardian paskatīsies jūsu pieteikumus, pavadzīmes un algas un atbildēs parastos vārdos, ar skaitļiem.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbildes no jūsu datiem, nevis izdomātas</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Padoms, ar ko sākt, nevis 20 punktu saraksts</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Klientiem pats neraksta: sūtāt jūs</span></li></ul></article>
+      <article class="feature feature--neutral reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Var pajautāt tieši: «Kur mēs zaudējam visvairāk?» Guardian paskatīsies jūsu pieteikumus, pavadzīmes un algas un atbildēs parastos vārdos, ar skaitļiem.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Atbildes no jūsu datiem, nevis izdomātas</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Padoms, ar ko sākt, nevis 20 punktu saraksts</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Klientiem pats neraksta: sūtāt jūs</span></li></ul></article>
       </div>
   </div>
 </section>
@@ -1368,7 +1347,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span>GuardianOps</span></div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i class="s-g"></i><i class="s-b"></i><i class="s-r"></i></span><span class="brand-name">Guardian<strong>Ops</strong></span></div>
         <p class="footer-tag">Pieteikumi, grafiks, pavadzīmes, noliktava un īpašnieka nauda — vienā vietā. Uzkopšanai, restorāniem un viesnīcām Rīgā.</p>
       </div>
       <nav aria-label="Sadaļas">
@@ -1378,7 +1357,7 @@
       <div>
         <h4>Kontakts</h4>
         <div class="footer-contact">
-          <span>GuardianOps</span>
+          <span class="brand-name">Guardian<strong>Ops</strong></span>
           <a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a>
           <span>Rīga, Latvija</span>
         </div>
@@ -1592,9 +1571,9 @@
       <article class="feature feature--green reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div><h3>Заявки</h3><p>Клиент написал в WhatsApp вечером, позвонил, оставил заявку на сайте — всё падает в один список. Видно, кто ждёт ответа и сколько уже ждёт.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ответ за минуты, а не на следующее утро</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Черновик ответа готов, отправляете вы</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ни одна заявка не тонет в переписке</span></li></ul></article>
       <article class="feature feature--blue reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>График и сотрудники</h3><p>Кто сегодня на объектах, кто свободен, кто заболел. Замена находится без обзвона всех по списку, а сотрудник видит свои задания в телефоне.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>График по людям и объектам</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Задания, адреса и фотоотчёты в телефоне</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Пустые оплаченные часы видны сразу</span></li></ul></article>
       <article class="feature feature--red reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>Накладные</h3><p>Поставщик привёз товар — ввели накладную, остатки обновились сами. Папка с бумагами больше не нужна, и вечером ничего переписывать не надо.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Накладные поставщиков в одном месте</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Цены поставщиков видно по истории</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Расходы сразу попадают в деньги владельца</span></li></ul></article>
-      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Склад и инвентаризация</h3><p>Химия, продукты, алкоголь, бельё, полотенца. Видно, что заканчивается, до того как закончилось. Посчитали при инвентаризации — разница видна сразу.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Остатки и предупреждения «заканчивается»</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Списания: испорчено, разбито, пропало</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Недостача видна по позиции, а не в конце месяца</span></li></ul></article>
+      <article class="feature feature--neutral reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Склад и инвентаризация</h3><p>Химия, продукты, алкоголь, бельё, полотенца. Видно, что заканчивается, до того как закончилось. Посчитали при инвентаризации — разница видна сразу.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Остатки и предупреждения «заканчивается»</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Списания: испорчено, разбито, пропало</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Недостача видна по позиции, а не в конце месяца</span></li></ul></article>
       <article class="feature feature--graphite reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>Деньги владельца</h3><p>Сколько пришло, сколько ушло на зарплаты, топливо и товар, и какие объекты, смены или позиции тянут вниз. Не таблица на 40 листов — один экран.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Прибыль за 30 дней и что изменилось</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Каждый минус отдельно: где и почему</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Объекты и смены, которые работают в убыток</span></li></ul></article>
-      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Можно спросить прямо: «Где мы теряем больше всего?» Guardian посмотрит ваши заявки, накладные и зарплаты и ответит обычными словами, с цифрами.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ответы по вашим данным, а не выдуманные</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Совет, с чего начать, а не список из 20 пунктов</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Клиентам сам не пишет: отправляете вы</span></li></ul></article>
+      <article class="feature feature--neutral reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Можно спросить прямо: «Где мы теряем больше всего?» Guardian посмотрит ваши заявки, накладные и зарплаты и ответит обычными словами, с цифрами.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Ответы по вашим данным, а не выдуманные</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Совет, с чего начать, а не список из 20 пунктов</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Клиентам сам не пишет: отправляете вы</span></li></ul></article>
       </div>
   </div>
 </section>
@@ -2026,7 +2005,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span>GuardianOps</span></div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i class="s-g"></i><i class="s-b"></i><i class="s-r"></i></span><span class="brand-name">Guardian<strong>Ops</strong></span></div>
         <p class="footer-tag">Заявки, график, накладные, склад и деньги владельца — в одном месте. Для клининга, ресторанов и отелей в Риге.</p>
       </div>
       <nav aria-label="Разделы">
@@ -2036,7 +2015,7 @@
       <div>
         <h4>Контакт</h4>
         <div class="footer-contact">
-          <span>GuardianOps</span>
+          <span class="brand-name">Guardian<strong>Ops</strong></span>
           <a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a>
           <span>Рига, Латвия</span>
         </div>
@@ -2250,9 +2229,9 @@
       <article class="feature feature--green reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1Z"/></svg></div><h3>Enquiries</h3><p>A customer messaged on WhatsApp in the evening, called, or left a request on your website. It all lands in one list, and you can see who is waiting for a reply and for how long.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A reply in minutes, not next morning</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>A draft reply ready, you send it</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>No enquiry drowns in a chat thread</span></li></ul></article>
       <article class="feature feature--blue reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div><h3>Schedule &amp; staff</h3><p>Who is on jobs today, who is free, who called in sick. Cover is found without phoning everyone in turn, and staff see their tasks on their phone.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Schedule by person and by job</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Tasks, addresses and photo reports on the phone</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Empty paid hours show up at once</span></li></ul></article>
       <article class="feature feature--red reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg></div><h3>Invoices</h3><p>The supplier delivered, you enter the invoice, stock updates itself. No folder of paper, and nothing to copy into a spreadsheet in the evening.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Supplier invoices in one place</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Supplier prices visible over time</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Costs land straight in the owner's money</span></li></ul></article>
-      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Stock &amp; stocktake</h3><p>Chemicals, food, alcohol, linen, towels. You see what is running low before it runs out. Count it at the stocktake and the difference shows at once.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Stock levels with “running low” warnings</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Write-offs: spoiled, broken, missing</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Shortages by item, not at month's end</span></li></ul></article>
+      <article class="feature feature--neutral reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8 12 3 3 8v8l9 5 9-5Z"/><path d="m3 8 9 5 9-5M12 13v8"/></svg></div><h3>Stock &amp; stocktake</h3><p>Chemicals, food, alcohol, linen, towels. You see what is running low before it runs out. Count it at the stocktake and the difference shows at once.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Stock levels with “running low” warnings</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Write-offs: spoiled, broken, missing</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Shortages by item, not at month's end</span></li></ul></article>
       <article class="feature feature--graphite reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></div><h3>The owner's money</h3><p>What came in, what went on wages, fuel and goods, and which jobs, shifts or items drag you down. Not a 40-sheet table. One screen.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Profit over 30 days and what changed</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Every loss on its own: where and why</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Jobs and shifts that run at a loss</span></li></ul></article>
-      <article class="feature feature--gold reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Ask it straight: “Where do we lose the most?” Guardian looks at your enquiries, invoices and wages and answers in plain words, with the numbers.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Answers from your data, not made up</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advice on where to start, not a list of 20</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It never writes to customers: you send it</span></li></ul></article>
+      <article class="feature feature--neutral reveal"><div class="feature-ico"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></div><h3>Guardian</h3><p>Ask it straight: “Where do we lose the most?” Guardian looks at your enquiries, invoices and wages and answers in plain words, with the numbers.</p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Answers from your data, not made up</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Advice on where to start, not a list of 20</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>It never writes to customers: you send it</span></li></ul></article>
       </div>
   </div>
 </section>
@@ -2684,7 +2663,7 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10Z"/><path d="m9 11.5 2 2 4-4.5"/></svg></span><span>GuardianOps</span></div>
+        <div class="footer-brand"><span class="brand-mark" aria-hidden="true"><i class="s-g"></i><i class="s-b"></i><i class="s-r"></i></span><span class="brand-name">Guardian<strong>Ops</strong></span></div>
         <p class="footer-tag">Enquiries, schedule, invoices, stock and the owner's money in one place. For cleaning companies, restaurants and hotels in Riga.</p>
       </div>
       <nav aria-label="Sections">
@@ -2694,7 +2673,7 @@
       <div>
         <h4>Contact</h4>
         <div class="footer-contact">
-          <span>GuardianOps</span>
+          <span class="brand-name">Guardian<strong>Ops</strong></span>
           <a href="mailto:guardianops.lv@gmail.com">guardianops.lv@gmail.com</a>
           <span>Riga, Latvia</span>
         </div>
